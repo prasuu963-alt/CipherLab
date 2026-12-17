@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block html_class %}dark{% endblock %}
+{% block title %}Exhibition Presentation Mode — CipherLab{% endblock %}
+{% block body_class %}bg-dark-surface text-dark-on-surface font-body antialiased{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col">
+  <header class="bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+    <div class="flex items-center gap-gutter-md">
+      <span class="px-gutter-md py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">EXHIBITION PRESENTATION MODE</span>
+      <span class="font-headline text-headline-sm text-dark-on-surface">CipherLab Live Booth Demo</span>
+    </div>
+    <div class="flex items-center gap-gutter-sm">
+      <button id="expo-reset-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">restart_alt</span>
+        <span>One-Click Reset</span>
+      </button>
+      <a href="{{ url_for('index') }}" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded bg-dark-primary text-dark-on-primary font-label text-label-sm">
+        <span>Exit Booth Mode</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl justify-center">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <button id="path-1-btn" type="button" class="text-left p-gutter-lg rounded-lg bg-dark-primary-container text-dark-on-primary-container border border-dark-primary flex flex-col gap-gutter-xs transition-colors duration-state-change">
+        <span class="font-mono text-mono-sm">DEMO 1 · 2 MIN WALKTHROUGH</span>
+        <span class="font-headline text-headline-md">How Encryption Protects Messages</span>
+      </button>
+      <button id="path-2-btn" type="button" class="text-left p-gutter-lg rounded-lg bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant hover:border-dark-secondary flex flex-col gap-gutter-xs transition-colors duration-state-change">
+        <span class="font-mono text-mono-sm text-dark-secondary">DEMO 2 · 2 MIN WALKTHROUGH</span>
+        <span class="font-headline text-headline-md">How to Stay Safe from Digital Scams</span>
+      </button>
+    </div>
+
+    <section class="p-gutter-xl rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-lg">
+      <h1 id="stage-title" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+        How Encryption Protects Messages
+      </h1>
+      <p id="stage-desc" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose">
+        1. Type a private message below. 2. Lock it with encryption. 3. Notice how unreadable it becomes to anyone without the key.
+      </p>
+
+      <div id="demo-1-panel" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        <div class="p-gutter-lg rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-dark-primary">Readable Message</span>
+          <input id="expo-input" type="text" value="{{ sample_text }}" class="w-full min-h-[52px] px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-headline-sm">
+        </div>
+        <div class="p-gutter-lg rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-dark-secondary">Protected Ciphertext</span>
+          <div id="expo-output" class="min-h-[52px] px-gutter-md py-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-secondary font-mono text-headline-sm break-all">{{ sample_encoded }}</div>
+        </div>
+      </div>
+
+      <div id="demo-2-panel" hidden class="p-gutter-lg rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-md">
+        <span class="font-label text-label-sm text-dark-tertiary">Live Scam Check</span>
+        <p class="font-headline text-headline-md text-dark-on-surface">"Hello, I am from your bank. Please tell me your 6-digit OTP to unlock your account."</p>
+        <p class="font-body text-body-lg text-dark-secondary">Takeaway for visitors: Real banks NEVER ask for your OTP. Hang up and keep your code private.</p>
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    var expoInput = document.getElementById('expo-input');
+    var expoOutput = document.getElementById('expo-output');
+    var path1Btn = document.getElementById('path-1-btn');
+    var path2Btn = document.getElementById('path-2-btn');
+    var demo1 = document.getElementById('demo-1-panel');
+    var demo2 = document.getElementById('demo-2-panel');
+    var stageTitle = document.getElementById('stage-title');
+    var stageDesc = document.getElementById('stage-desc');
+
+    function encodeUtf8Base64(val) {
+      try {
+        var bytes = new TextEncoder().encode(val);
+        var bin = '';
+        bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+        return btoa(bin);
+      } catch (e) {
+        return val;
+      }
+    }
+
+    if (expoInput && expoOutput) {
+      expoInput.addEventListener('input', function () {
+        expoOutput.textContent = encodeUtf8Base64(expoInput.value) || '—';
+      });
+    }
+
+    if (path1Btn && path2Btn) {
+      path1Btn.addEventListener('click', function () {
+        stageTitle.textContent = 'How Encryption Protects Messages';
+        stageDesc.textContent = '1. Type a private message below. 2. Lock it with encryption. 3. Notice how unreadable it becomes to anyone without the key.';
+        demo1.hidden = false;
+        demo2.hidden = true;
+        path1Btn.className = 'text-left p-gutter-lg rounded-lg bg-dark-primary-container text-dark-on-primary-container border border-dark-primary flex flex-col gap-gutter-xs transition-colors duration-state-change';
+        path2Btn.className = 'text-left p-gutter-lg rounded-lg bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant hover:border-dark-secondary flex flex-col gap-gutter-xs transition-colors duration-state-change';
+      });
+      path2Btn.addEventListener('click', function () {
+        stageTitle.textContent = 'How to Stay Safe from Digital Scams';
+        stageDesc.textContent = 'Walk visitors through recognizing fake bank calls, protecting mobile wallets, and keeping OTPs secret.';
+        demo1.hidden = true;
+        demo2.hidden = false;
+        path2Btn.className = 'text-left p-gutter-lg rounded-lg bg-dark-secondary-container text-dark-on-secondary-container border border-dark-secondary flex flex-col gap-gutter-xs transition-colors duration-state-change';
+        path1Btn.className = 'text-left p-gutter-lg rounded-lg bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant hover:border-dark-primary flex flex-col gap-gutter-xs transition-colors duration-state-change';
+      });
+    }
+
+    var resetBtn = document.getElementById('expo-reset-btn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        expoInput.value = 'Send 50kg Rice Payment';
+        expoOutput.textContent = encodeUtf8Base64(expoInput.value);
+        path1Btn.click();
+      });
+    }
+  })();
+</script>
+{% endblock %}

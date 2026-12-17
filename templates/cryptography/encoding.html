@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block html_class %}dark{% endblock %}
+{% block title %}Encoding & Decoding — CipherLab{% endblock %}
+{% block body_class %}bg-dark-surface text-dark-on-surface font-body antialiased{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col lg:flex-row">
+  {% include "partials/lab_sidebar.html" %}
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="{{ url_for('dashboard') }}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+          <span>Lab Dashboard</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">code</span>
+          <h1 class="font-headline text-headline-sm text-dark-on-surface">Encoding &amp; Decoding Lab</h1>
+        </div>
+      </div>
+      <span class="px-gutter-sm py-1 rounded-full bg-dark-tertiary-container text-dark-on-tertiary-container font-label text-label-sm">Not Encryption · Format Conversion</span>
+    </header>
+
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <div class="p-gutter-md rounded-lg bg-dark-tertiary-container text-dark-on-tertiary-container flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined" aria-hidden="true">info</span>
+        <p class="font-body text-body-sm">
+          Encoding (Base64, Hex, Binary) transforms data for safe transport—anyone can decode it without a secret key. Never use encoding to hide passwords or secrets.
+        </p>
+      </div>
+
+      <form method="POST" action="{{ url_for('encoding') }}" class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-dark-on-surface">UTF-8 Text Input</span>
+          <textarea id="enc-input" name="text" rows="3" class="w-full p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">{{ text }}</textarea>
+        </label>
+        <div>
+          <button type="submit" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">
+            <span>Encode Text</span>
+          </button>
+        </div>
+      </form>
+
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <div class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-dark-primary">Base64</span>
+            <button type="button" data-copy-target="out-b64" class="px-gutter-sm py-1 rounded bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface copy-label">Copy</button>
+          </div>
+          <p id="out-b64" class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface break-all min-h-[88px]">{{ encoded.base64 }}</p>
+        </div>
+        <div class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-dark-secondary">Hexadecimal (Hex)</span>
+            <button type="button" data-copy-target="out-hex" class="px-gutter-sm py-1 rounded bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface copy-label">Copy</button>
+          </div>
+          <p id="out-hex" class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface break-all min-h-[88px]">{{ encoded.hex }}</p>
+        </div>
+        <div class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-dark-outline">Binary (8-bit ASCII)</span>
+            <button type="button" data-copy-target="out-bin" class="px-gutter-sm py-1 rounded bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface copy-label">Copy</button>
+          </div>
+          <p id="out-bin" class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface break-all min-h-[88px]">{{ encoded.binary }}</p>
+        </div>
+      </section>
+
+      <form method="POST" action="{{ url_for('encoding') }}" class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-md">
+        <input type="hidden" name="text" value="{{ text }}">
+        <h2 class="font-headline text-headline-sm text-dark-on-surface">Decode Back to Plaintext</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md items-end">
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Encoded Payload</span>
+            <input name="decode_input" type="text" value="{{ decode_input }}" placeholder="Paste Base64, Hex, or Binary..." class="w-full min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-mono text-mono-sm">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Format</span>
+            <select name="decode_fmt" class="min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-sm">
+              <option value="base64" {{ 'selected' if decode_fmt == 'base64' else '' }}>Base64</option>
+              <option value="hex" {{ 'selected' if decode_fmt == 'hex' else '' }}>Hexadecimal</option>
+              <option value="binary" {{ 'selected' if decode_fmt == 'binary' else '' }}>Binary</option>
+            </select>
+          </label>
+          <button type="submit" class="min-h-[44px] px-gutter-lg rounded bg-dark-secondary text-dark-on-secondary font-label text-label-lg">Decode</button>
+        </div>
+        {% if decoded %}
+        <div class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-mono-md {{ 'text-dark-secondary' if decoded.ok else 'text-dark-error' }}">
+          {{ decoded.decoded }}
+        </div>
+        {% endif %}
+      </form>
+    </main>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    var input = document.getElementById('enc-input');
+    if (!input) return;
+    function update() {
+      var txt = input.value;
+      var bytes = new TextEncoder().encode(txt);
+      var binStr = '';
+      bytes.forEach(function (b) { binStr += String.fromCharCode(b); });
+      document.getElementById('out-b64').textContent = btoa(binStr);
+      document.getElementById('out-hex').textContent = Array.from(bytes).map(function (b) { return b.toString(16).padStart(2, '0'); }).join(' ');
+      document.getElementById('out-bin').textContent = Array.from(bytes).map(function (b) { return b.toString(2).padStart(8, '0'); }).join(' ');
+    }
+    input.addEventListener('input', update);
+  })();
+</script>
+{% endblock %}

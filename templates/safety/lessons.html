@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Digital Safety Lesson & Secure Messaging — CipherLab{% endblock %}
+{% block body_class %}bg-light-surface text-light-on-surface font-body antialiased{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col">
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-gutter-md">
+      <a href="{{ url_for('safety_home') }}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:underline">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        <span>All Lessons</span>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <span id="step-indicator" class="px-gutter-md py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums">Step 1 of 3</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="safety-main" class="flex-1 py-gutter-xl">
+    <div class="max-w-5xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center shadow-sm">
+        <div class="md:col-span-5">
+          <img src="{{ url_for('static', filename=lesson.image if lesson.image else 'images/lesson_otp_phone.jpg') }}" alt="{{ lesson.title_en }}" class="w-full h-auto aspect-[4/3] object-cover rounded-md">
+        </div>
+
+        <div class="md:col-span-7 flex flex-col gap-gutter-md" id="lesson-step-container">
+          <span class="font-label text-label-sm text-light-secondary">{{ lesson.title_ne if lang == 'ne' else lesson.title_en }}</span>
+          <h1 id="lesson-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+            {{ (lesson.steps_ne[0].title if lang == 'ne' else lesson.steps_en[0].title) }}
+          </h1>
+          <p id="lesson-body" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            {{ (lesson.steps_ne[0].body if lang == 'ne' else lesson.steps_en[0].body) }}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
+            <button id="audio-listen-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-lg rounded bg-light-secondary text-light-on-secondary font-label text-label-lg">
+              <span id="audio-icon" class="material-symbols-outlined" aria-hidden="true">volume_up</span>
+              <span id="audio-label">Listen to Explanation</span>
+            </button>
+            <button id="prev-step-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-lg">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+              <span>Previous</span>
+            </button>
+            <button id="next-step-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-lg rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+              <span>Next</span>
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-light-on-surface">How Private Messages Stay Safe</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Encryption turns a readable message into protected information so unauthorized people cannot easily understand it.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-center">
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-light-primary">
+              <span class="material-symbols-outlined" aria-hidden="true">person</span>
+              <span class="font-label text-label-lg">Person A (Sender)</span>
+            </div>
+            <p id="msg-plain" class="font-body text-body-lg text-light-on-surface">"Meet at 4 PM"</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Readable original message</span>
+          </div>
+
+          <div class="p-gutter-lg rounded-lg bg-light-secondary-container text-light-on-secondary-container flex flex-col items-center text-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">lock</span>
+            <span class="font-label text-label-lg">Locked During Travel</span>
+            <span id="msg-locked" class="font-mono text-mono-sm">TWVldCBhdCA0IFBN</span>
+          </div>
+
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-light-secondary">
+              <span class="material-symbols-outlined" aria-hidden="true">person_check</span>
+              <span class="font-label text-label-lg">Person B (Receiver)</span>
+            </div>
+            <p id="msg-decrypted" class="font-body text-body-lg text-light-on-surface">"Meet at 4 PM"</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Unlocked safely on arrival</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-sample="Meet at 4 PM" class="demo-msg-btn min-h-[44px] px-gutter-md rounded bg-light-surface-container border border-light-outline-variant font-label text-label-sm hover:border-light-primary">Try: "Meet at 4 PM"</button>
+          <button type="button" data-sample="Sent NPR 5,000" class="demo-msg-btn min-h-[44px] px-gutter-md rounded bg-light-surface-container border border-light-outline-variant font-label text-label-sm hover:border-light-primary">Try: "Sent NPR 5,000"</button>
+          <input id="custom-demo-msg" type="text" placeholder="Type your own message..." class="min-h-[44px] px-gutter-md rounded bg-light-surface-container border border-light-outline-variant font-body text-body-sm text-light-on-surface">
+        </div>
+      </section>
+
+      <section class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <a href="{{ url_for('safety_quiz') }}" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-lg rounded bg-light-secondary text-light-on-secondary font-label text-label-lg">
+          <span>Test Yourself in the Safety Quiz</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script id="lesson-steps-data" type="application/json">{{ steps_json | safe }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/safety.js') }}"></script>
+{% endblock %}

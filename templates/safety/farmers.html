@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Farmer Safety Corner — CipherLab{% endblock %}
+{% block body_class %}bg-light-surface text-light-on-surface font-body antialiased{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="{{ url_for('safety_home') }}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:underline">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        <span>Digital Safety Home</span>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <div role="group" aria-label="Language selector" class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+          <a href="{{ url_for('set_language', lang='en') }}" class="px-gutter-md py-1.5 rounded-full font-label text-label-sm {{ 'bg-light-surface-container-lowest text-light-on-surface shadow-sm' if lang == 'en' else 'text-light-on-surface-variant' }}">English</a>
+          <a href="{{ url_for('set_language', lang='ne') }}" class="px-gutter-md py-1.5 rounded-full font-label text-label-sm {{ 'bg-light-surface-container-lowest text-light-on-surface shadow-sm' if lang == 'ne' else 'text-light-on-surface-variant' }}">नेपाली</a>
+        </div>
+        <button id="audio-listen-btn" type="button" data-speech-en="Digital Safety for Farmers. Short, clear guides to help you receive crop payments safely, spot fake buyers, and protect your cooperative records." data-speech-ne="किसानहरूका लागि डिजिटल सुरक्षा। सुरक्षित मोबाइल भुक्तानी, नक्कली खरिदकर्ता चिन्ने तरिका, र सहकारी कागजात जोगाउने सरल पाठहरू।" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">
+          <span id="audio-icon" class="material-symbols-outlined text-label-lg" aria-hidden="true">volume_up</span>
+          <span id="audio-label">Listen</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="safety-main" class="flex-1 py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center shadow-sm">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs w-fit px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">agriculture</span>
+            <span>Farmer Safety Corner · Rural Nepal</span>
+          </span>
+          <h1 id="fs-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            {{ t.farmer_title }}
+          </h1>
+          <p id="fs-desc" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            {{ t.farmer_desc }}
+          </p>
+        </div>
+        <div class="lg:col-span-5">
+          <img src="{{ url_for('static', filename='images/safety_farmer_corner.jpg') }}" alt="Nepali farmer checking a safe mobile payment in a terraced field" class="w-full h-auto aspect-[4/3] object-cover rounded-md">
+        </div>
+      </section>
+
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-tertiary">Real-Life Practice Scenario</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface">
+            {{ '"खरिदकर्ताले भुक्तानी पूरा गर्न तपाईंको मोबाइल बैंकिङ OTP माग्दै सन्देश पठाउँछ।"' if lang == 'ne' else '"A buyer sends you a message asking for your mobile banking OTP to complete a payment."' }}
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">What should you do? Tap one of the three choices below:</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <button type="button" data-choice="wrong1" class="scenario-choice text-left p-gutter-lg rounded-lg bg-light-surface-container border border-light-outline-variant hover:border-light-primary flex flex-col gap-gutter-sm min-h-[120px]">
+            <span class="material-symbols-outlined text-headline-md text-light-tertiary" aria-hidden="true">sms</span>
+            <span class="font-headline text-headline-sm text-light-on-surface">Reply with the 6-digit OTP</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Send the code so the buyer can finish paying.</span>
+          </button>
+
+          <button type="button" data-choice="correct" class="scenario-choice text-left p-gutter-lg rounded-lg bg-light-surface-container border border-light-outline-variant hover:border-light-secondary flex flex-col gap-gutter-sm min-h-[120px]">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">shield_lock</span>
+            <span class="font-headline text-headline-sm text-light-on-surface">Refuse &amp; Never Share the OTP</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Keep your OTP secret. Receiving money never requires an OTP.</span>
+          </button>
+
+          <button type="button" data-choice="wrong2" class="scenario-choice text-left p-gutter-lg rounded-lg bg-light-surface-container border border-light-outline-variant hover:border-light-primary flex flex-col gap-gutter-sm min-h-[120px]">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">call</span>
+            <span class="font-headline text-headline-sm text-light-on-surface">Read the OTP over a phone call</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Tell the caller the code instead of texting it.</span>
+          </button>
+        </div>
+
+        <div id="scenario-feedback" hidden class="p-gutter-md rounded-lg border flex items-center gap-gutter-sm"></div>
+      </section>
+
+      <section aria-label="Practical farmer guides" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        {% for guide in guides %}
+        <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm shadow-sm">
+          <span class="material-symbols-outlined text-headline-md {{ guide.color }}" aria-hidden="true">{{ guide.icon }}</span>
+          <h3 class="font-headline text-headline-sm text-light-on-surface">
+            {{ guide.title_ne if lang == 'ne' else guide.title_en }}
+          </h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            {{ guide.desc_ne if lang == 'ne' else guide.desc_en }}
+          </p>
+        </article>
+        {% endfor %}
+      </section>
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/safety.js') }}"></script>
+{% endblock %}

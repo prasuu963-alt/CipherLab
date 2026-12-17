@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Picture-Based Safety Quiz — CipherLab{% endblock %}
+{% block body_class %}bg-light-surface text-light-on-surface font-body antialiased{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col">
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-gutter-md">
+      <a href="{{ url_for('safety_home') }}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:underline">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        <span>Digital Safety Home</span>
+      </a>
+      <div class="flex items-center gap-gutter-md">
+        <span class="font-label text-label-lg text-light-on-surface tabular-nums">Score: <span id="quiz-score">0</span> / {{ questions | length }}</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="safety-main" class="flex-1 py-gutter-xl">
+    <div class="max-w-4xl mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex justify-between font-label text-label-sm text-light-on-surface-variant">
+          <span id="q-progress-text">Question 1 of {{ questions | length }}</span>
+          <span>Safety Check</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-light-surface-container-high overflow-hidden">
+          <div id="q-progress-bar" class="h-full bg-light-secondary transition-all duration-state-change" style="width: 25%;"></div>
+        </div>
+      </div>
+
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+          <div class="md:col-span-5">
+            <img src="{{ url_for('static', filename='images/quiz_scam_call.jpg') }}" alt="Person holding a ringing smartphone with an amber warning shield" class="w-full h-auto aspect-[4/3] object-cover rounded-md">
+          </div>
+          <div class="md:col-span-7 flex flex-col gap-gutter-sm">
+            <h1 id="q-title" class="font-headline text-headline-md text-light-on-surface text-balance">
+              {{ questions[0].q_ne if lang == 'ne' else questions[0].q_en }}
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Choose the safest answer below:</p>
+          </div>
+        </div>
+
+        <div id="q-options" class="flex flex-col gap-gutter-sm">
+          {% set first_opts = questions[0].opts_ne if lang == 'ne' else questions[0].opts_en %}
+          {% for opt in first_opts %}
+          <button type="button" data-idx="{{ loop.index0 }}" class="quiz-opt text-left min-h-[56px] px-gutter-lg py-gutter-md rounded-lg bg-light-surface-container border border-light-outline-variant hover:border-light-primary font-body text-body-lg text-light-on-surface">
+            {{ opt }}
+          </button>
+          {% endfor %}
+        </div>
+
+        <div id="q-feedback" hidden class="p-gutter-md rounded-lg border flex items-center justify-between gap-gutter-md"></div>
+
+        <div class="flex items-center justify-between pt-gutter-sm">
+          <button id="try-again-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-lg rounded bg-light-surface-container border border-light-outline-variant font-label text-label-lg text-light-on-surface">
+            <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+            <span>Try Again</span>
+          </button>
+          <button id="next-q-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-lg rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span>Next Question</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script id="quiz-data" type="application/json">{{ questions_json | safe }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/safety.js') }}"></script>
+{% endblock %}

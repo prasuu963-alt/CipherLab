@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Safety Lesson &amp; Secure Messaging — CipherLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="afc43937ef080075===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#101D32',
+        'charcoal': '#172337',
+        'soft-background': '#F5F7FA',
+        'primary-blue': '#2563EB',
+        'security-teal': '#0D9488',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'danger': '#DC2626',
+        'secondary-text': '#64748B',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#0F766E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#115E59',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#101D32',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#101D32',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0B192C',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#2DD4BF',
+        'dark-on-secondary': '#042F2E',
+        'dark-secondary-container': '#115E59',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#78350F',
+        'dark-on-tertiary-container': '#FEF3C7',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#101D32',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#101D32',
+        'dark-surface-dim': '#0B1526',
+        'dark-surface-bright': '#25354F',
+        'dark-surface-container-lowest': '#0B1526',
+        'dark-surface-container-low': '#172337',
+        'dark-surface-container': '#1E2D45',
+        'dark-surface-container-high': '#263854',
+        'dark-surface-container-highest': '#314566',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#263854',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#2E405C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-gutter-md">
+        <a href="../digital-safety-home/DigitalSafetyHome.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:underline">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>All Lessons</span>
+        </a>
+        <span id="step-indicator" class="px-gutter-md py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums">Step 1 of 3</span>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-xl">
+      <div class="max-w-5xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+
+        <!-- Visual Storytelling Lesson Card -->
+        <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center shadow-sm">
+          <div class="md:col-span-5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAjbdBVy40g2R8qmnyOl6zDcQ4iAPYRKUOFRd90Hi3aLKesi_DmQlZ3TZaPji9Wz1Z0r0E1ZvJMT1w9Ujkb7aYaNnVeK4bXuEsKvpYrMLhvHIOAkbev8vYHppuFS4FNfvqRAKTsJT-NZPkXw8CHYW69jFu5egcB4N3kVeV5OwoNNQ_9Q-U_gBFuWZO7nvHBc5VrzrauHxO6l_MfMnPUmaPp7w4ikNFyI29M45d1ntpj0-yoXRSpd2dVtjh2" alt="Smartphone showing a protected secret six-digit OTP code" class="w-full h-auto aspect-[4/3] object-cover rounded-md" data-stitch-original-src="368fe2b8a74108ef===../../images/lesson_otp_phone.jpg">
+          </div>
+
+          <div class="md:col-span-7 flex flex-col gap-gutter-md">
+            <h1 id="lesson-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+              What is an OTP?
+            </h1>
+            <p id="lesson-body" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              An OTP is a secret code. Never share it with anyone, even someone claiming to be from your bank.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
+              <button id="lesson-audio-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-lg rounded bg-light-secondary text-light-on-secondary font-label text-label-lg">
+                <span class="material-symbols-outlined" aria-hidden="true">volume_up</span>
+                <span id="lesson-audio-text">Listen to Explanation</span>
+              </button>
+              <button id="prev-step-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-lg">
+                <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                <span>Previous</span>
+              </button>
+              <button id="next-step-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-lg rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+                <span>Next</span>
+                <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Secure Messaging Visual Demonstration -->
+        <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-light-on-surface">How Private Messages Stay Safe</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Encryption turns a readable message into protected information so unauthorized people cannot easily understand it.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-center">
+            <!-- Person A -->
+            <div class="p-gutter-lg rounded-lg bg-light-surface-container border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-light-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">person</span>
+                <span class="font-label text-label-lg">Person A (Sender)</span>
+              </div>
+              <p id="msg-plain" class="font-body text-body-lg text-light-on-surface">&#34;Meet at 4 PM&#34;</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Readable original message</span>
+            </div>
+
+            <!-- Lock Animation / Encryption Step -->
+            <div class="p-gutter-lg rounded-lg bg-light-secondary-container text-light-on-secondary-container flex flex-col items-center text-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">lock</span>
+              <span class="font-label text-label-lg">Locked During Travel</span>
+              <span id="msg-locked" class="font-mono text-mono-sm">9f#K2!xP8@qL</span>
+            </div>
+
+            <!-- Person B -->
+            <div class="p-gutter-lg rounded-lg bg-light-surface-container border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-light-secondary">
+                <span class="material-symbols-outlined" aria-hidden="true">person_check</span>
+                <span class="font-label text-label-lg">Person B (Receiver)</span>
+              </div>
+              <p id="msg-decrypted" class="font-body text-body-lg text-light-on-surface">&#34;Meet at 4 PM&#34;</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Unlocked safely on arrival</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-sample="Meet at 4 PM" class="demo-msg-btn min-h-[44px] px-gutter-md rounded bg-light-surface-container border border-light-outline-variant font-label text-label-sm hover:border-light-primary">Try: &#34;Meet at 4 PM&#34;</button>
+            <button type="button" data-sample="Sent NPR 5,000" class="demo-msg-btn min-h-[44px] px-gutter-md rounded bg-light-surface-container border border-light-outline-variant font-label text-label-sm hover:border-light-primary">Try: &#34;Sent NPR 5,000&#34;</button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var steps = [
+        { title: 'What is an OTP?', body: 'An OTP is a secret code. Never share it with anyone, even someone claiming to be from your bank.' },
+        { title: 'Why Scammers Ask for It', body: 'If a stranger gets your OTP, they can log into your mobile banking or approve a payment without your permission.' },
+        { title: 'Your Golden Rule', body: 'Hang up immediately if anyone asks for your PIN or OTP. You never need an OTP to receive money.' }
+      ];
+      var idx = 0;
+      function renderStep() {
+        document.getElementById('lesson-title').textContent = steps[idx].title;
+        document.getElementById('lesson-body').textContent = steps[idx].body;
+        document.getElementById('step-indicator').textContent = 'Step ' + (idx + 1) + ' of ' + steps.length;
+      }
+      document.getElementById('prev-step-btn').addEventListener('click', function () {
+        idx = (idx - 1 + steps.length) % steps.length;
+        renderStep();
+      });
+      document.getElementById('next-step-btn').addEventListener('click', function () {
+        idx = (idx + 1) % steps.length;
+        renderStep();
+      });
+      document.querySelectorAll('.demo-msg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var txt = btn.getAttribute('data-sample');
+          document.getElementById('msg-plain').textContent = '"' + txt + '"';
+          document.getElementById('msg-decrypted').textContent = '"' + txt + '"';
+          document.getElementById('msg-locked').textContent = btoa(txt).slice(0, 12);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

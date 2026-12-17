@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Safety Corner — CipherLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="afc43937ef080075===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#101D32',
+        'charcoal': '#172337',
+        'soft-background': '#F5F7FA',
+        'primary-blue': '#2563EB',
+        'security-teal': '#0D9488',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'danger': '#DC2626',
+        'secondary-text': '#64748B',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#0F766E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#115E59',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#101D32',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#101D32',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0B192C',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#2DD4BF',
+        'dark-on-secondary': '#042F2E',
+        'dark-secondary-container': '#115E59',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#78350F',
+        'dark-on-tertiary-container': '#FEF3C7',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#101D32',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#101D32',
+        'dark-surface-dim': '#0B1526',
+        'dark-surface-bright': '#25354F',
+        'dark-surface-container-lowest': '#0B1526',
+        'dark-surface-container-low': '#172337',
+        'dark-surface-container': '#1E2D45',
+        'dark-surface-container-high': '#263854',
+        'dark-surface-container-highest': '#314566',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#263854',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#2E405C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Consistent Public Shell Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../digital-safety-home/DigitalSafetyHome.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:underline">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Digital Safety Home</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <div role="group" aria-label="Language selector" class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+            <button type="button" id="fs-en" class="px-gutter-md py-1.5 rounded-full font-label text-label-sm bg-light-surface-container-lowest text-light-on-surface shadow-sm">English</button>
+            <button type="button" id="fs-ne" class="px-gutter-md py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant">नेपाली</button>
+          </div>
+          <button id="fs-audio" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">volume_up</span>
+            <span id="fs-audio-label">Listen</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+
+        <!-- Hero Banner -->
+        <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center shadow-sm">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs w-fit px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">agriculture</span>
+              <span>Farmer Safety Corner · Rural Nepal</span>
+            </span>
+            <h1 id="fs-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Digital Safety for Farmers
+            </h1>
+            <p id="fs-desc" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Short, clear guides to help you receive crop payments safely, spot fake buyers, and protect your cooperative records.
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqHqRR4_9iy4cDZnYn-EsPPcIomXVQerEDffDx8un2Tq4ZXU3Uyau5ME2aN1TRqC_k5Z9m1ox6XJpegXcbQxYMKckuED7UZR_V7U8NNjqvT3ORNmeh6UqBPkz1-CNmnMvXjn_OzUdoQEzC1RmzFw01gqf9mT0KLx2DRuTJZMtglnfdRYxPjq8o9x4ytqoNaGT-sjPH9rMgMS5snGCbt0KrKtE2Ryhy1bTTHgdE4uHo8MlpfiC8g7mKx_PafGJj8g" alt="Nepali farmer checking a safe mobile payment in a terraced field" class="w-full h-auto aspect-[4/3] object-cover rounded-md" data-stitch-original-src="c635e64413513d8f===../../images/safety_farmer_corner.jpg">
+          </div>
+        </section>
+
+        <!-- Real-Life Interactive Scenario -->
+        <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-tertiary">Real-Life Practice Scenario</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface">
+              &#34;A buyer sends you a message asking for your mobile banking OTP to complete a payment.&#34;
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">What should you do? Tap one of the three choices below:</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <button type="button" data-choice="wrong1" class="scenario-choice text-left p-gutter-lg rounded-lg bg-light-surface-container border border-light-outline-variant hover:border-light-primary flex flex-col gap-gutter-sm min-h-[120px]">
+              <span class="material-symbols-outlined text-headline-md text-light-tertiary" aria-hidden="true">sms</span>
+              <span class="font-headline text-headline-sm text-light-on-surface">Reply with the 6-digit OTP</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Send the code so the buyer can finish paying.</span>
+            </button>
+
+            <button type="button" data-choice="correct" class="scenario-choice text-left p-gutter-lg rounded-lg bg-light-surface-container border border-light-outline-variant hover:border-light-secondary flex flex-col gap-gutter-sm min-h-[120px]">
+              <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">shield_lock</span>
+              <span class="font-headline text-headline-sm text-light-on-surface">Refuse &amp; Never Share the OTP</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Keep your OTP secret. Receiving money never requires an OTP.</span>
+            </button>
+
+            <button type="button" data-choice="wrong2" class="scenario-choice text-left p-gutter-lg rounded-lg bg-light-surface-container border border-light-outline-variant hover:border-light-primary flex flex-col gap-gutter-sm min-h-[120px]">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">call</span>
+              <span class="font-headline text-headline-sm text-light-on-surface">Read the OTP over a phone call</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Tell the caller the code instead of texting it.</span>
+            </button>
+          </div>
+
+          <div id="scenario-feedback" hidden class="p-gutter-md rounded-lg border flex items-center gap-gutter-sm"></div>
+        </section>
+
+        <!-- 7 Practical Farmer Safety Cards -->
+        <section aria-label="Practical farmer guides" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm shadow-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">payments</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">Safe Mobile Payments</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Check your wallet balance directly in the app instead of trusting a screenshot.</p>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm shadow-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">account_balance_wallet</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">Protecting Digital Wallets</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Use a private 4-digit PIN and never write it on the back of your phone.</p>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm shadow-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-tertiary" aria-hidden="true">person_alert</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">Identifying Fake Buyers</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Be cautious of unknown buyers rushing you to click links or pay a &#34;deposit fee.&#34;</p>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm shadow-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">description</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">Protecting Agricultural Documents</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Only share land or subsidy documents with verified cooperative offices.</p>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm shadow-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">chat</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">Safe Communication with Buyers</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Confirm orders by voice or in person before shipping produce to new traders.</p>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm shadow-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-error" aria-hidden="true">mark_email_unread</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">Recognizing Fraudulent Messages</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Delete SMS messages claiming you won a lottery or asking to &#34;verify your SIM.&#34;</p>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm shadow-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">groups</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">Protecting Cooperative Information</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Keep member phone lists and group savings ledgers locked with a passcode.</p>
+          </article>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var feedback = document.getElementById('scenario-feedback');
+      document.querySelectorAll('.scenario-choice').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var choice = btn.getAttribute('data-choice');
+          feedback.hidden = false;
+          if (choice === 'correct') {
+            feedback.className = 'p-gutter-md rounded-lg bg-light-secondary-container text-light-on-secondary-container border border-light-secondary flex items-center gap-gutter-sm';
+            feedback.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">check_circle</span><span class="font-label text-label-lg">Correct! You never need an OTP to receive money. Keep it secret.</span>';
+          } else {
+            feedback.className = 'p-gutter-md rounded-lg bg-light-error-container text-light-on-error-container border border-light-error flex items-center gap-gutter-sm';
+            feedback.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">warning</span><span class="font-label text-label-lg">Careful! Sharing an OTP lets scammers take money out of your account.</span>';
+          }
+        });
+      });
+
+      document.getElementById('fs-ne').addEventListener('click', function () {
+        document.getElementById('fs-title').textContent = 'किसानहरूका लागि डिजिटल सुरक्षा';
+        document.getElementById('fs-desc').textContent = 'सुरक्षित मोबाइल भुक्तानी, नक्कली खरिदकर्ता चिन्ने तरिका, र सहकारी कागजात जोगाउने सरल पाठहरू।';
+      });
+      document.getElementById('fs-en').addEventListener('click', function () {
+        document.getElementById('fs-title').textContent = 'Digital Safety for Farmers';
+        document.getElementById('fs-desc').textContent = 'Short, clear guides to help you receive crop payments safely, spot fake buyers, and protect your cooperative records.';
+      });
+      var playing = false;
+      document.getElementById('fs-audio').addEventListener('click', function () {
+        playing = !playing;
+        document.getElementById('fs-audio-label').textContent = playing ? 'Pause Audio' : 'Listen';
+      });
+    })();
+  </script>
+
+
+</body></html>

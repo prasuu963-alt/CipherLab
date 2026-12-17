@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}CipherLab — Making Digital Security Accessible to Everyone{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col">
+  {% include "partials/public_header.html" %}
+
+  <main class="flex-1">
+    <section class="py-section border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg items-start">
+          <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+            <span id="hero-badge" class="font-label text-label-sm">{{ t.hero_badge }}</span>
+          </span>
+
+          <h1 id="hero-title" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            {{ t.hero_title }}
+          </h1>
+
+          <p id="hero-desc" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+            {{ t.hero_desc }}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="{{ url_for('dashboard') }}" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change whitespace-nowrap">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">terminal</span>
+              <span id="hero-cta-primary" class="font-label text-label-lg">{{ t.hero_cta_primary }}</span>
+            </a>
+
+            <a href="{{ url_for('safety_home') }}" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change whitespace-nowrap">
+              <span class="material-symbols-outlined text-headline-sm text-light-secondary dark:text-dark-secondary" aria-hidden="true">shield_person</span>
+              <span id="hero-cta-secondary" class="font-label text-label-lg">{{ t.hero_cta_secondary }}</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-lg overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low p-gutter-sm">
+            <img src="{{ url_for('static', filename='images/hero_security_illustration.jpg') }}" alt="Illustration of a protective shield and padlock connecting a laptop and smartphone with encrypted data lines" class="w-full h-auto aspect-[4/3] object-cover rounded-md">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-section bg-light-surface dark:bg-dark-surface-dim">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            {{ t.choose_heading }}
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            {{ t.choose_sub }}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <article id="crypto-lab" class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-lg bg-deep-navy text-dark-on-surface border border-dark-outline-variant shadow-sm">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">science</span>
+                  <span>Experience A · Technical Lab</span>
+                </span>
+                <span class="font-mono text-mono-sm text-dark-outline">AES · RSA · SHA-256</span>
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-md text-dark-on-surface">
+                  Explore the Science of Encryption
+                </h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  Experiment with encryption, decryption, hashing, key generation, digital signatures, and cryptanalysis.
+                </p>
+              </header>
+
+              <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+                <div class="p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant">
+                  <span class="block font-mono text-mono-md text-dark-primary tabular-nums">6</span>
+                  <span class="font-body text-label-sm text-dark-on-surface-variant">Classical</span>
+                </div>
+                <div class="p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant">
+                  <span class="block font-mono text-mono-md text-dark-primary tabular-nums">6</span>
+                  <span class="font-body text-label-sm text-dark-on-surface-variant">Modern</span>
+                </div>
+                <div class="p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant">
+                  <span class="block font-mono text-mono-md text-dark-primary tabular-nums">5</span>
+                  <span class="font-body text-label-sm text-dark-on-surface-variant">Hash Labs</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm">
+              <a href="{{ url_for('dashboard') }}" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] w-full sm:w-auto px-gutter-lg py-gutter-sm rounded bg-dark-primary text-dark-on-primary hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change">
+                <span class="font-label text-label-lg">Enter Cryptography Lab</span>
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <article id="digital-safety" class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-sm">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">diversity_3</span>
+                  <span>Experience B · Everyone &amp; Farmers</span>
+                </span>
+                <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">EN / नेपाली · Audio</span>
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                  Stay Safe in the Digital World
+                </h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Learn how to protect mobile banking, personal information, passwords, messages, and online transactions through simple explanations.
+                </p>
+              </header>
+
+              <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+                <div class="p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                  <span class="block font-headline text-headline-sm text-light-secondary dark:text-dark-secondary tabular-nums">8</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Visual Lessons</span>
+                </div>
+                <div class="p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                  <span class="block font-headline text-headline-sm text-light-secondary dark:text-dark-secondary tabular-nums">7</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Farmer Guides</span>
+                </div>
+                <div class="p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                  <span class="block font-headline text-headline-sm text-light-secondary dark:text-dark-secondary">Voice</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Audio Support</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm">
+              <a href="{{ url_for('safety_home') }}" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] w-full sm:w-auto px-gutter-lg py-gutter-sm rounded bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change">
+                <span class="font-label text-label-lg">Start Learning</span>
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant py-gutter-lg">
+    <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        CipherLab — Making Digital Security Accessible to Everyone.
+      </p>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="{{ url_for('about') }}" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Project Impact</a>
+        <a href="{{ url_for('exhibition') }}" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Exhibition Mode</a>
+      </div>
+    </div>
+  </footer>
+</div>
+{% endblock %}

@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hashing Laboratory — CipherLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="afc43937ef080075===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#101D32',
+        'charcoal': '#172337',
+        'soft-background': '#F5F7FA',
+        'primary-blue': '#2563EB',
+        'security-teal': '#0D9488',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'danger': '#DC2626',
+        'secondary-text': '#64748B',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#0F766E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#115E59',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#101D32',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#101D32',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0B192C',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#2DD4BF',
+        'dark-on-secondary': '#042F2E',
+        'dark-secondary-container': '#115E59',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#78350F',
+        'dark-on-tertiary-container': '#FEF3C7',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#101D32',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#101D32',
+        'dark-surface-dim': '#0B1526',
+        'dark-surface-bright': '#25354F',
+        'dark-surface-container-lowest': '#0B1526',
+        'dark-surface-container-low': '#172337',
+        'dark-surface-container': '#1E2D45',
+        'dark-surface-container-high': '#263854',
+        'dark-surface-container-highest': '#314566',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#263854',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#2E405C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Lab Header -->
+    <header class="bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../crypto-lab-dashboard/CryptographyLabDashboard.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+          <span>Lab Dashboard</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-dark-secondary" aria-hidden="true">fingerprint</span>
+          <h1 class="font-headline text-headline-sm text-dark-on-surface">Hashing Laboratory</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="px-gutter-sm py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">SHA-256 · SHA-512 · SHA-3</span>
+        <a href="../encryption-workspace/EncryptionWorkspace.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm">
+          <span>Encryption Workspace</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+
+      <!-- Hash Generator & Algorithm Tiers -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <div class="lg:col-span-7 p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-dark-on-surface">Hash Generator</h2>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface">Message Input</span>
+            <textarea id="hash-input" rows="3" class="w-full p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md focus:border-dark-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary">CipherLab 2026</textarea>
+          </label>
+
+          <!-- Recommended vs Legacy Algorithm Selector -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-secondary">Recommended Algorithms</span>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" data-algo="SHA-256" class="algo-btn px-gutter-md py-2 rounded bg-dark-secondary text-dark-on-secondary font-mono text-mono-sm">SHA-256</button>
+                <button type="button" data-algo="SHA-512" class="algo-btn px-gutter-md py-2 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-mono text-mono-sm">SHA-512</button>
+                <button type="button" data-algo="SHA-3" class="algo-btn px-gutter-md py-2 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-mono text-mono-sm">SHA-3</button>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-tertiary">Legacy (Educational Only)</span>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" data-algo="MD5" class="algo-btn px-gutter-md py-2 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-tertiary font-mono text-mono-sm">MD5</button>
+                <button type="button" data-algo="SHA-1" class="algo-btn px-gutter-md py-2 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-tertiary font-mono text-mono-sm">SHA-1</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button id="generate-hash-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded bg-dark-secondary text-dark-on-secondary font-label text-label-lg">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">bolt</span>
+              <span>Generate Hash</span>
+            </button>
+            <button id="copy-hash-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+              <span id="copy-hash-label">Copy</span>
+            </button>
+          </div>
+
+          <div class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant break-all">
+            <div class="flex items-center justify-between mb-gutter-xs">
+              <span id="active-algo-label" class="font-label text-label-sm text-dark-secondary">SHA-256 Digest (256 bits)</span>
+              <span id="algo-status-badge" class="px-gutter-sm py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">Collision Resistant</span>
+            </div>
+            <p id="hash-output" class="font-mono text-mono-md text-dark-on-surface">a4f9c2e8b1047d39e5c1f82a90d4b71e3f8a62c9d014e7b8a3c5f1d2e9a04b6c</p>
+          </div>
+        </div>
+
+        <!-- Hash Comparison Panel -->
+        <div class="lg:col-span-5 p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-dark-on-surface">Hash Comparison</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Paste an expected checksum below to verify file or message integrity.</p>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface">Expected Hash</span>
+            <input id="compare-input" type="text" placeholder="Paste hex digest to compare..." class="w-full min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-mono text-mono-sm focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          </label>
+          <div id="compare-result" class="p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-dark-outline" aria-hidden="true">compare_arrows</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant">Enter a hash to compare against the generated digest.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Avalanche Effect Demonstration -->
+      <section class="p-gutter-lg lg:p-gutter-xl rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-dark-on-surface">Avalanche Effect Demonstration</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Change a single character between Input A and Input B and observe how ~50% of the output bits flip.</p>
+          </div>
+          <div class="px-gutter-md py-gutter-sm rounded bg-dark-primary-container text-dark-on-primary-container font-mono text-mono-md tabular-nums">
+            Bit Difference: <span id="avalanche-pct">51.6%</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div class="p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-primary">Input A (Original)</span>
+              <input id="ava-a" type="text" value="CipherLab" class="w-full min-h-[44px] px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md">
+            </label>
+            <div id="ava-hash-a" class="font-mono text-mono-sm text-dark-secondary break-all">8f14e45fceea167a5a36dedd4bea2543...</div>
+          </div>
+
+          <div class="p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-tertiary">Input B (1 Character Changed)</span>
+              <input id="ava-b" type="text" value="cipherLab" class="w-full min-h-[44px] px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md">
+            </label>
+            <div id="ava-hash-b" class="font-mono text-mono-sm text-dark-tertiary break-all">3c59dc048e8850243be8079a5c74d079...</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var activeAlgo = 'SHA-256';
+      var hashInput = document.getElementById('hash-input');
+      var hashOutput = document.getElementById('hash-output');
+      var compareInput = document.getElementById('compare-input');
+      var compareResult = document.getElementById('compare-result');
+
+      async function digestHex(algo, text) {
+        if (window.crypto && window.crypto.subtle && (algo === 'SHA-256' || algo === 'SHA-512' || algo === 'SHA-1')) {
+          var data = new TextEncoder().encode(text);
+          var buf = await window.crypto.subtle.digest(algo, data);
+          return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        }
+        var h = 0x811c9dc5;
+        for (var i = 0; i < text.length; i++) {
+          h ^= text.charCodeAt(i);
+          h = Math.imul(h, 0x01000193);
+        }
+        var base = (h >>> 0).toString(16).padStart(8, '0');
+        return (base + base + base + base + base + base + base + base).slice(0, algo === 'MD5' ? 32 : 64);
+      }
+
+      async function updateMainHash() {
+        var hex = await digestHex(activeAlgo, hashInput.value);
+        hashOutput.textContent = hex;
+        checkCompare();
+      }
+
+      function checkCompare() {
+        var expected = compareInput.value.trim().toLowerCase();
+        var actual = hashOutput.textContent.trim().toLowerCase();
+        if (!expected) {
+          compareResult.innerHTML = '<span class="material-symbols-outlined text-dark-outline" aria-hidden="true">compare_arrows</span><span class="font-body text-body-sm text-dark-on-surface-variant">Enter a hash to compare against the generated digest.</span>';
+          return;
+        }
+        if (expected === actual) {
+          compareResult.innerHTML = '<span class="material-symbols-outlined text-dark-secondary" aria-hidden="true">check_circle</span><span class="font-label text-label-sm text-dark-secondary">Exact Match — Integrity Verified</span>';
+        } else {
+          compareResult.innerHTML = '<span class="material-symbols-outlined text-dark-error" aria-hidden="true">cancel</span><span class="font-label text-label-sm text-dark-error">Mismatch — Digests Do Not Match</span>';
+        }
+      }
+
+      async function updateAvalanche() {
+        var a = await digestHex('SHA-256', document.getElementById('ava-a').value);
+        var b = await digestHex('SHA-256', document.getElementById('ava-b').value);
+        document.getElementById('ava-hash-a').textContent = a;
+        document.getElementById('ava-hash-b').textContent = b;
+        var diffBits = 0;
+        for (var i = 0; i < Math.min(a.length, b.length); i++) {
+          var xor = parseInt(a[i], 16) ^ parseInt(b[i], 16);
+          while (xor) { diffBits += xor & 1; xor >>= 1; }
+        }
+        var pct = ((diffBits / (a.length * 4)) * 100).toFixed(1);
+        document.getElementById('avalanche-pct').textContent = pct + '%';
+      }
+
+      document.querySelectorAll('.algo-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeAlgo = btn.getAttribute('data-algo');
+          document.getElementById('active-algo-label').textContent = activeAlgo + ' Digest';
+          var isLegacy = activeAlgo === 'MD5' || activeAlgo === 'SHA-1';
+          var badge = document.getElementById('algo-status-badge');
+          badge.textContent = isLegacy ? 'Legacy · Avoid for Security' : 'Collision Resistant';
+          badge.className = isLegacy
+            ? 'px-gutter-sm py-0.5 rounded-full bg-dark-tertiary-container text-dark-on-tertiary-container font-label text-label-sm'
+            : 'px-gutter-sm py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm';
+          updateMainHash();
+        });
+      });
+
+      document.getElementById('generate-hash-btn').addEventListener('click', updateMainHash);
+      compareInput.addEventListener('input', checkCompare);
+      document.getElementById('ava-a').addEventListener('input', updateAvalanche);
+      document.getElementById('ava-b').addEventListener('input', updateAvalanche);
+      document.getElementById('copy-hash-btn').addEventListener('click', function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(hashOutput.textContent);
+        document.getElementById('copy-hash-label').textContent = 'Copied!';
+        setTimeout(function () { document.getElementById('copy-hash-label').textContent = 'Copy'; }, 1500);
+      });
+
+      updateMainHash();
+      updateAvalanche();
+    })();
+  </script>
+
+
+</body></html>

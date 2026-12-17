@@ -1,0 +1,35 @@
+<header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+    <a href="{{ url_for('index') }}" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+        <path d="M18 3L5 8.5V17.5C5 25.4 10.55 32.65 18 34.5C25.45 32.65 31 25.4 31 17.5V8.5L18 3Z" class="fill-deep-navy"></path>
+        <path d="M18 6.2L8 10.4V17.5C8 23.7 12.25 29.35 18 31C23.75 29.35 28 23.7 28 17.5V10.4L18 6.2Z" class="fill-security-teal"></path>
+        <rect x="13.5" y="16" width="9" height="7" rx="1.5" fill="#FFFFFF"></rect>
+        <path d="M15.2 16V13.8C15.2 12.25 16.45 11 18 11C19.55 11 20.8 12.25 20.8 13.8V16" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+      <div class="flex flex-col">
+        <span class="font-headline text-headline-sm text-light-on-surface leading-none">CipherLab</span>
+        <span class="font-body text-label-sm text-light-secondary">Digital Safety</span>
+      </div>
+    </a>
+
+    <nav aria-label="Digital Safety Navigation" class="hidden md:flex items-center gap-gutter-lg">
+      <a href="{{ url_for('index') }}" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap">Home</a>
+      <a href="{{ url_for('safety_home') }}" class="font-label text-label-lg text-light-secondary whitespace-nowrap">Safety Lessons</a>
+      <a href="{{ url_for('safety_farmers') }}" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap">Farmer Corner</a>
+      <a href="{{ url_for('safety_quiz') }}" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap">Safety Quiz</a>
+      <a href="{{ url_for('dashboard') }}" class="font-label text-label-lg text-light-primary hover:underline whitespace-nowrap">Cryptography Lab</a>
+    </nav>
+
+    <div class="flex items-center gap-gutter-sm">
+      <div role="group" aria-label="Language selector" class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+        <a href="{{ url_for('set_language', lang='en') }}" class="px-gutter-md py-1.5 rounded-full font-label text-label-sm whitespace-nowrap {{ 'bg-light-surface-container-lowest text-light-on-surface shadow-sm' if lang == 'en' else 'text-light-on-surface-variant hover:text-light-on-surface' }}">English</a>
+        <a href="{{ url_for('set_language', lang='ne') }}" class="px-gutter-md py-1.5 rounded-full font-label text-label-sm whitespace-nowrap {{ 'bg-light-surface-container-lowest text-light-on-surface shadow-sm' if lang == 'ne' else 'text-light-on-surface-variant hover:text-light-on-surface' }}">नेपाली</a>
+      </div>
+      <button id="text-size-btn" type="button" aria-label="Increase text size" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container whitespace-nowrap">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">text_fields</span>
+        <span id="text-size-label">Text: Normal</span>
+      </button>
+    </div>
+  </div>
+</header>

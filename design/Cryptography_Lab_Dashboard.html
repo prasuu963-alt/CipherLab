@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cryptography Lab Dashboard — CipherLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="afc43937ef080075===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#101D32',
+        'charcoal': '#172337',
+        'soft-background': '#F5F7FA',
+        'primary-blue': '#2563EB',
+        'security-teal': '#0D9488',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'danger': '#DC2626',
+        'secondary-text': '#64748B',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#0F766E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#115E59',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#101D32',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#101D32',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0B192C',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#2DD4BF',
+        'dark-on-secondary': '#042F2E',
+        'dark-secondary-container': '#115E59',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#78350F',
+        'dark-on-tertiary-container': '#FEF3C7',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#101D32',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#101D32',
+        'dark-surface-dim': '#0B1526',
+        'dark-surface-bright': '#25354F',
+        'dark-surface-container-lowest': '#0B1526',
+        'dark-surface-container-low': '#172337',
+        'dark-surface-container': '#1E2D45',
+        'dark-surface-container-high': '#263854',
+        'dark-surface-container-highest': '#314566',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#263854',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#2E405C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Left Sidebar (260px on desktop, collapsible on mobile) -->
+    <aside id="lab-sidebar" class="w-full lg:w-[260px] shrink-0 bg-dark-surface-container-low border-b lg:border-b-0 lg:border-r border-dark-outline-variant flex flex-col">
+      <!-- Brand Header -->
+      <div class="p-gutter-lg border-b border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+        <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <path d="M18 3L5 8.5V17.5C5 25.4 10.55 32.65 18 34.5C25.45 32.65 31 25.4 31 17.5V8.5L18 3Z" class="fill-dark-primary-container"></path>
+            <path d="M18 6.2L8 10.4V17.5C8 23.7 12.25 29.35 18 31C23.75 29.35 28 23.7 28 17.5V10.4L18 6.2Z" class="fill-primary-blue"></path>
+            <rect x="13.5" y="16" width="9" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <path d="M15.2 16V13.8C15.2 12.25 16.45 11 18 11C19.55 11 20.8 12.25 20.8 13.8V16" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-dark-on-surface leading-none">CipherLab</span>
+            <span class="font-mono text-mono-sm text-dark-primary">CRYPTO LAB</span>
+          </div>
+        </a>
+        <button id="sidebar-toggle" type="button" aria-label="Toggle lab navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Sidebar Navigation -->
+      <nav id="sidebar-nav" aria-label="Cryptography Lab Navigation" class="hidden lg:flex flex-col gap-gutter-lg p-gutter-md overflow-y-auto flex-1">
+        <!-- OVERVIEW -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-dark-outline tracking-wider">OVERVIEW</span>
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <!-- CLASSICAL CRYPTOGRAPHY -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-dark-outline tracking-wider">CLASSICAL CRYPTOGRAPHY</span>
+          <a href="#caesar" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Caesar Cipher</a>
+          <a href="#vigenere" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Vigenère Cipher</a>
+          <a href="#affine" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Affine Cipher</a>
+          <a href="#atbash" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Atbash Cipher</a>
+          <a href="#rail-fence" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Rail Fence Cipher</a>
+          <a href="#playfair" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Playfair Cipher</a>
+        </div>
+
+        <!-- MODERN CRYPTOGRAPHY -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-dark-outline tracking-wider">MODERN CRYPTOGRAPHY</span>
+          <a href="#aes" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">AES Encryption</a>
+          <a href="#rsa" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">RSA Encryption</a>
+          <a href="#rsa-keys" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">RSA Key Generator</a>
+          <a href="#dh" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Diffie-Hellman</a>
+          <a href="#signatures" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Digital Signatures</a>
+          <a href="#hmac" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">HMAC</a>
+        </div>
+
+        <!-- HASHING -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-dark-outline tracking-wider">HASHING</span>
+          <a href="#hash-gen" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Hash Generator</a>
+          <a href="#hash-cmp" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Hash Comparison</a>
+          <a href="#avalanche" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Avalanche Effect</a>
+        </div>
+
+        <!-- TOOLS -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-dark-outline tracking-wider">TOOLS</span>
+          <a href="#encoding" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Encoding &amp; Decoding</a>
+          <a href="#cryptanalysis" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Cryptanalysis</a>
+          <a href="#comparison" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Algorithm Comparison</a>
+        </div>
+
+        <!-- LEARNING -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-dark-outline tracking-wider">LEARNING</span>
+          <a href="#learn-crypto" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Learn Cryptography</a>
+          <a href="#mini-quiz" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Mini Quiz</a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Lab Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Utility Bar -->
+      <header class="bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-mono text-mono-sm px-gutter-sm py-1 rounded bg-dark-surface-container text-dark-secondary border border-dark-outline-variant">LAB SESSION</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant">Interactive Flask + WebCrypto Sandbox</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../digital-safety-home/DigitalSafetyHome.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:border-dark-secondary font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg text-dark-secondary" aria-hidden="true">shield_person</span>
+            <span>Switch to Digital Safety</span>
+          </a>
+          <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">home</span>
+            <span>Home</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- Welcome Header -->
+        <section class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+            Welcome to your Cryptography Lab
+          </h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+            Explore algorithms, experiment with encryption, and understand how digital security works.
+          </p>
+        </section>
+
+        <!-- Illustrative Application Statistics (Catalog Metrics) -->
+        <section aria-label="Lab catalog overview" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-outline">Available Tools</span>
+            <span class="font-mono text-headline-md text-dark-primary tabular-nums">18</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant">Interactive modules</span>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-outline">Cipher Algorithms</span>
+            <span class="font-mono text-headline-md text-dark-secondary tabular-nums">12</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant">Classical &amp; modern</span>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-outline">Hash Functions</span>
+            <span class="font-mono text-headline-md text-dark-on-surface tabular-nums">5</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant">SHA-2, SHA-3 &amp; legacy</span>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-outline">Guided Experiments</span>
+            <span class="font-mono text-headline-md text-dark-tertiary tabular-nums">24</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant">Step-by-step walkthroughs</span>
+          </div>
+        </section>
+
+        <!-- 6 Feature Cards -->
+        <section aria-label="Laboratory modules" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Feature 1: Classical Encryption -->
+          <a href="#classical-workspace" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-primary-container text-dark-on-primary-container">
+                  <span class="material-symbols-outlined" aria-hidden="true">history_edu</span>
+                </span>
+                <span class="font-mono text-mono-sm text-dark-outline">6 ciphers</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Classical Encryption</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Experiment with Caesar, Vigenère, Affine, Atbash, Rail Fence, and Playfair substitution and transposition rules.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+              <span class="font-mono text-mono-sm text-dark-primary">Open Workspace</span>
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- Feature 2: Modern Encryption -->
+          <a href="#modern-workspace" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-primary-container text-dark-on-primary-container">
+                  <span class="material-symbols-outlined" aria-hidden="true">enhanced_encryption</span>
+                </span>
+                <span class="font-mono text-mono-sm text-dark-secondary">AES-256 · RSA</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Modern Encryption</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Test symmetric AES-GCM, asymmetric RSA encryption, Diffie-Hellman key exchange, Digital Signatures, and HMAC.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+              <span class="font-mono text-mono-sm text-dark-primary">Open Workspace</span>
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- Feature 3: Hashing Laboratory -->
+          <a href="#hashing-lab" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-secondary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-secondary-container text-dark-on-secondary-container">
+                  <span class="material-symbols-outlined" aria-hidden="true">fingerprint</span>
+                </span>
+                <span class="font-mono text-mono-sm text-dark-secondary">SHA-256 · SHA-3</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Hashing Laboratory</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Generate cryptographic digests, compare outputs, and observe the avalanche effect when a single character changes.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+              <span class="font-mono text-mono-sm text-dark-secondary">Launch Hash Lab</span>
+              <span class="material-symbols-outlined text-dark-secondary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- Feature 4: Key Generation -->
+          <a href="#rsa-keygen" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-primary-container text-dark-on-primary-container">
+                  <span class="material-symbols-outlined" aria-hidden="true">key</span>
+                </span>
+                <span class="font-mono text-mono-sm text-dark-outline">2048 / 4096 bit</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Key Generation</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Generate public and private RSA key pairs, inspect PEM blocks, and visualize prime modulus math.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+              <span class="font-mono text-mono-sm text-dark-primary">Generate Keys</span>
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- Feature 5: Encoding Tools -->
+          <a href="#encoding-tools" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-surface-container text-dark-on-surface">
+                  <span class="material-symbols-outlined" aria-hidden="true">code</span>
+                </span>
+                <span class="font-mono text-mono-sm text-dark-outline">Base64 · Hex · Bin</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Encoding Tools</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Convert text between UTF-8, Base64, Hexadecimal, and Binary, and learn why encoding is not encryption.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+              <span class="font-mono text-mono-sm text-dark-primary">Open Converter</span>
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- Feature 6: Cryptanalysis -->
+          <a href="#cryptanalysis-lab" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-tertiary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-tertiary-container text-dark-on-tertiary-container">
+                  <span class="material-symbols-outlined" aria-hidden="true">query_stats</span>
+                </span>
+                <span class="font-mono text-mono-sm text-dark-tertiary">Frequency Lab</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Cryptanalysis</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Run letter frequency analysis and brute-force shift sweeps to see how classical ciphers break under inspection.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+              <span class="font-mono text-mono-sm text-dark-tertiary">Analyze Ciphertext</span>
+              <span class="material-symbols-outlined text-dark-tertiary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('sidebar-toggle');
+      var nav = document.getElementById('sidebar-nav');
+      toggle.addEventListener('click', function () {
+        nav.classList.toggle('hidden');
+        nav.classList.toggle('flex');
+      });
+    })();
+  </script>
+
+
+</body></html>

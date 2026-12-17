@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block html_class %}dark{% endblock %}
+{% block title %}Cryptography Lab Dashboard — CipherLab{% endblock %}
+{% block body_class %}bg-dark-surface text-dark-on-surface font-body antialiased{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col lg:flex-row">
+  {% include "partials/lab_sidebar.html" %}
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-mono text-mono-sm px-gutter-sm py-1 rounded bg-dark-surface-container text-dark-secondary border border-dark-outline-variant">LAB SESSION</span>
+        <span class="font-body text-body-sm text-dark-on-surface-variant">Interactive Flask + WebCrypto Sandbox</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="{{ url_for('safety_home') }}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:border-dark-secondary font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-label-lg text-dark-secondary" aria-hidden="true">shield_person</span>
+          <span>Switch to Digital Safety</span>
+        </a>
+        <a href="{{ url_for('index') }}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">home</span>
+          <span>Home</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+          Welcome to your Cryptography Lab
+        </h1>
+        <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+          Explore algorithms, experiment with encryption, and understand how digital security works.
+        </p>
+      </section>
+
+      <section aria-label="Lab catalog overview" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        {% for item in stats %}
+        <div class="p-gutter-md rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-outline">{{ item.label }}</span>
+          <span class="font-mono text-headline-md {{ item.accent }} tabular-nums">{{ item.value }}</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant">{{ item.sub }}</span>
+        </div>
+        {% endfor %}
+      </section>
+
+      <section aria-label="Laboratory modules" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <a href="{{ url_for('classical', algo='caesar') }}" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-primary-container text-dark-on-primary-container">
+                <span class="material-symbols-outlined" aria-hidden="true">history_edu</span>
+              </span>
+              <span class="font-mono text-mono-sm text-dark-outline">6 ciphers</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-dark-on-surface">Classical Encryption</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+              Experiment with Caesar, Vigenère, Affine, Atbash, Rail Fence, and Playfair substitution and transposition rules.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+            <span class="font-mono text-mono-sm text-dark-primary">Open Workspace</span>
+            <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <a href="{{ url_for('modern', algo='aes') }}" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-primary-container text-dark-on-primary-container">
+                <span class="material-symbols-outlined" aria-hidden="true">enhanced_encryption</span>
+              </span>
+              <span class="font-mono text-mono-sm text-dark-secondary">AES-256 · RSA</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-dark-on-surface">Modern Encryption</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+              Test symmetric AES-GCM, asymmetric RSA encryption, Diffie-Hellman key exchange, Digital Signatures, and HMAC.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+            <span class="font-mono text-mono-sm text-dark-primary">Open Workspace</span>
+            <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <a href="{{ url_for('hashing') }}" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-secondary transition-colors duration-state-change">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-secondary-container text-dark-on-secondary-container">
+                <span class="material-symbols-outlined" aria-hidden="true">fingerprint</span>
+              </span>
+              <span class="font-mono text-mono-sm text-dark-secondary">SHA-256 · SHA-3</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-dark-on-surface">Hashing Laboratory</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+              Generate cryptographic digests, compare outputs, and observe the avalanche effect when a single character changes.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+            <span class="font-mono text-mono-sm text-dark-secondary">Launch Hash Lab</span>
+            <span class="material-symbols-outlined text-dark-secondary" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <a href="{{ url_for('key_generator') }}" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-primary-container text-dark-on-primary-container">
+                <span class="material-symbols-outlined" aria-hidden="true">key</span>
+              </span>
+              <span class="font-mono text-mono-sm text-dark-outline">2048 / 4096 bit</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-dark-on-surface">Key Generation</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+              Generate public and private RSA key pairs, inspect PEM blocks, and visualize prime modulus math.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+            <span class="font-mono text-mono-sm text-dark-primary">Generate Keys</span>
+            <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <a href="{{ url_for('encoding') }}" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-surface-container text-dark-on-surface">
+                <span class="material-symbols-outlined" aria-hidden="true">code</span>
+              </span>
+              <span class="font-mono text-mono-sm text-dark-outline">Base64 · Hex · Bin</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-dark-on-surface">Encoding Tools</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+              Convert text between UTF-8, Base64, Hexadecimal, and Binary, and learn why encoding is not encryption.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+            <span class="font-mono text-mono-sm text-dark-primary">Open Converter</span>
+            <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <a href="{{ url_for('cryptanalysis') }}" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-tertiary transition-colors duration-state-change">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-tertiary-container text-dark-on-tertiary-container">
+                <span class="material-symbols-outlined" aria-hidden="true">query_stats</span>
+              </span>
+              <span class="font-mono text-mono-sm text-dark-tertiary">Frequency Lab</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-dark-on-surface">Cryptanalysis</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+              Run letter frequency analysis and brute-force shift sweeps to see how classical ciphers break under inspection.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+            <span class="font-mono text-mono-sm text-dark-tertiary">Analyze Ciphertext</span>
+            <span class="material-symbols-outlined text-dark-tertiary" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+      </section>
+    </main>
+  </div>
+</div>
+{% endblock %}

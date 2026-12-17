@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSA Key Generator — CipherLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="afc43937ef080075===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#101D32',
+        'charcoal': '#172337',
+        'soft-background': '#F5F7FA',
+        'primary-blue': '#2563EB',
+        'security-teal': '#0D9488',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'danger': '#DC2626',
+        'secondary-text': '#64748B',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#0F766E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#115E59',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#101D32',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#101D32',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0B192C',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#2DD4BF',
+        'dark-on-secondary': '#042F2E',
+        'dark-secondary-container': '#115E59',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#78350F',
+        'dark-on-tertiary-container': '#FEF3C7',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#101D32',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#101D32',
+        'dark-surface-dim': '#0B1526',
+        'dark-surface-bright': '#25354F',
+        'dark-surface-container-lowest': '#0B1526',
+        'dark-surface-container-low': '#172337',
+        'dark-surface-container': '#1E2D45',
+        'dark-surface-container-high': '#263854',
+        'dark-surface-container-highest': '#314566',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#263854',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#2E405C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <header class="bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../crypto-lab-dashboard/CryptographyLabDashboard.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+          <span>Lab Dashboard</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">key</span>
+          <h1 class="font-headline text-headline-sm text-dark-on-surface">RSA Key Generator</h1>
+        </div>
+      </div>
+      <span class="px-gutter-sm py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-mono text-mono-sm">ASYMMETRIC PKI</span>
+    </header>
+
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <!-- Controls -->
+      <section class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-dark-on-surface">Generate Public &amp; Private Key Pair</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Select a modulus bit length and generate a fresh RSA-OAEP key pair directly in your browser.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <select id="rsa-bits" aria-label="RSA key size" class="min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-mono text-mono-sm focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <option value="2048" selected>2048-bit (Recommended)</option>
+            <option value="4096">4096-bit (High Security)</option>
+            <option value="1024">1024-bit (Legacy Demo)</option>
+          </select>
+          <button id="gen-rsa-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">vpn_key</span>
+            <span>Generate Key Pair</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Key Pair Output -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+        <div class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-dark-secondary">Public Key (Shareable)</span>
+            <button type="button" data-target="pub-pem" class="copy-pem px-gutter-md py-1 rounded bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface">Copy</button>
+          </div>
+          <pre id="pub-pem" class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-mono-sm text-dark-secondary overflow-x-auto whitespace-pre-wrap break-all">-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAy7x9...
+-----END PUBLIC KEY-----</pre>
+        </div>
+
+        <div class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-dark-tertiary">Private Key (Keep Secret)</span>
+            <button type="button" data-target="priv-pem" class="copy-pem px-gutter-md py-1 rounded bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface">Copy</button>
+          </div>
+          <pre id="priv-pem" class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-mono-sm text-dark-tertiary overflow-x-auto whitespace-pre-wrap break-all">-----BEGIN PRIVATE KEY-----
+MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIB...
+-----END PRIVATE KEY-----</pre>
+        </div>
+      </section>
+
+      <!-- Mathematical Summary -->
+      <section class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <div class="p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant">
+          <span class="block font-label text-label-sm text-dark-outline">Modulus (n = p × q)</span>
+          <span id="rsa-stat-bits" class="font-mono text-mono-md text-dark-on-surface tabular-nums">2048 bits</span>
+        </div>
+        <div class="p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant">
+          <span class="block font-label text-label-sm text-dark-outline">Public Exponent (e)</span>
+          <span class="font-mono text-mono-md text-dark-primary tabular-nums">65537 (0x10001)</span>
+        </div>
+        <div class="p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant">
+          <span class="block font-label text-label-sm text-dark-outline">Security Basis</span>
+          <span class="font-mono text-mono-md text-dark-secondary">Integer Factorization</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      function ab2b64(buf) {
+        var bin = '';
+        var bytes = new Uint8Array(buf);
+        for (var i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).match(/.{1,64}/g).join('\n');
+      }
+      document.getElementById('gen-rsa-btn').addEventListener('click', async function () {
+        var bits = parseInt(document.getElementById('rsa-bits').value, 10);
+        document.getElementById('rsa-stat-bits').textContent = bits + ' bits';
+        if (window.crypto && window.crypto.subtle) {
+          var kp = await window.crypto.subtle.generateKey(
+            { name: 'RSA-OAEP', modulusLength: bits, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' },
+            true,
+            ['encrypt', 'decrypt']
+          );
+          var spki = await window.crypto.subtle.exportKey('spki', kp.publicKey);
+          var pkcs8 = await window.crypto.subtle.exportKey('pkcs8', kp.privateKey);
+          document.getElementById('pub-pem').textContent = '-----BEGIN PUBLIC KEY-----\n' + ab2b64(spki) + '\n-----END PUBLIC KEY-----';
+          document.getElementById('priv-pem').textContent = '-----BEGIN PRIVATE KEY-----\n' + ab2b64(pkcs8) + '\n-----END PRIVATE KEY-----';
+        }
+      });
+      document.querySelectorAll('.copy-pem').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var txt = document.getElementById(btn.getAttribute('data-target')).textContent;
+          if (navigator.clipboard) navigator.clipboard.writeText(txt);
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

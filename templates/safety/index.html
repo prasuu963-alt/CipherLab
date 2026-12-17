@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Digital Safety for Everyone — CipherLab{% endblock %}
+{% block body_class %}bg-light-surface text-light-on-surface font-body antialiased{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col">
+  {% include "partials/safety_header.html" %}
+
+  <main id="safety-main" class="flex-1">
+    <section id="safety-home" class="bg-light-surface-container-lowest border-b border-light-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <span class="inline-flex items-center gap-gutter-xs w-fit px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">school</span>
+            <span id="ds-badge">{{ t.safety_badge }}</span>
+          </span>
+          <h1 id="ds-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            {{ t.safety_heading }}
+          </h1>
+          <p id="ds-subheading" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            {{ t.safety_sub }}
+          </p>
+        </div>
+
+        <div class="shrink-0 p-gutter-lg rounded-lg bg-light-surface-container border border-light-outline-variant flex flex-col sm:flex-row items-start sm:items-center gap-gutter-md">
+          <button id="audio-listen-btn" type="button" data-speech-en="Learn to stay safe online. Simple lessons to help you protect your money, identity, and personal information." data-speech-ne="अनलाइन सुरक्षित रहन सिक्नुहोस्। तपाईंको पैसा, पहिचान र व्यक्तिगत जानकारी सुरक्षित राख्ने सरल पाठहरू।" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-light-secondary text-light-on-secondary hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change">
+            <span id="audio-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">volume_up</span>
+            <span id="audio-label" class="font-label text-label-lg">{{ t.listen_btn }}</span>
+          </button>
+          <span id="audio-status" class="font-body text-body-sm text-light-on-surface-variant">{{ t.listen_status }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="farmer-corner" class="py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg">
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center shadow-sm">
+          <div class="lg:col-span-5">
+            <img src="{{ url_for('static', filename='images/safety_farmer_corner.jpg') }}" alt="Nepali farmer safely checking a mobile payment in a terraced field" class="w-full h-auto aspect-[4/3] object-cover rounded-md">
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md items-start">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">agriculture</span>
+              <span>Special Section · Rural &amp; Cooperative Guide</span>
+            </span>
+            <h2 class="font-headline text-headline-md text-light-on-surface">
+              {{ t.farmer_title }}
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              {{ t.farmer_desc }}
+            </p>
+            <a href="{{ url_for('safety_farmers') }}" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-light-secondary text-light-on-secondary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+              <span>Open Farmer Safety Corner</span>
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Digital Safety Lessons" class="pb-section">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        {% for lesson in lessons %}
+        <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+          <div class="flex flex-col gap-gutter-md">
+            {% if lesson.image %}
+            <img src="{{ url_for('static', filename=lesson.image) }}" alt="{{ lesson.title_en }}" class="w-full h-40 object-cover rounded-md">
+            {% else %}
+            <div class="w-full h-40 rounded-md {{ lesson.bg_class }} flex items-center justify-center">
+              <span class="material-symbols-outlined text-display-lg" aria-hidden="true">{{ lesson.icon }}</span>
+            </div>
+            {% endif %}
+
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+                <span>{{ lesson.duration }}</span>
+              </span>
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">volume_up</span>
+                <span>Audio</span>
+              </span>
+            </div>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">
+              {{ lesson.title_ne if lang == 'ne' else lesson.title_en }}
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              {{ lesson.summary_ne if lang == 'ne' else lesson.summary_en }}
+            </p>
+          </div>
+          <footer>
+            <a href="{{ url_for('safety_lessons', slug=lesson.slug) }}" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] w-full px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+              <span>{{ 'थप सिक्नुहोस्' if lang == 'ne' else 'Learn More' }}</span>
+            </a>
+          </footer>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/safety.js') }}"></script>
+{% endblock %}

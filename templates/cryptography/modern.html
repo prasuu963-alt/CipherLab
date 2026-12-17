@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block html_class %}dark{% endblock %}
+{% block title %}Modern Encryption Workspace — CipherLab{% endblock %}
+{% block body_class %}bg-dark-surface text-dark-on-surface font-body antialiased{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col lg:flex-row">
+  {% include "partials/lab_sidebar.html" %}
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-mono text-mono-sm px-gutter-sm py-1 rounded bg-dark-secondary-container text-dark-on-secondary-container">MODERN CRYPTO</span>
+        <h1 class="font-headline text-headline-sm text-dark-on-surface">AES-256, RSA-OAEP &amp; HMAC Workspace</h1>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="{{ url_for('key_generator') }}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm">RSA Key Generator</a>
+        <a href="{{ url_for('dashboard') }}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+          <span>Back to Lab</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <form id="modern-form" method="POST" action="{{ url_for('modern') }}" class="lg:col-span-6 p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-md">
+          <input type="hidden" id="modern-mode" name="mode" value="{{ mode }}">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-dark-on-surface">1. Authenticated Modern Cipher</h2>
+            <div role="group" aria-label="Modern operation mode" class="inline-flex p-gutter-xs rounded bg-dark-surface-container border border-dark-outline-variant">
+              <button type="button" id="mod-encrypt-tab" class="px-gutter-md py-1.5 rounded font-label text-label-sm {{ 'bg-dark-primary text-dark-on-primary' if mode == 'encrypt' else 'text-dark-on-surface-variant' }}">Encrypt</button>
+              <button type="button" id="mod-decrypt-tab" class="px-gutter-md py-1.5 rounded font-label text-label-sm {{ 'bg-dark-secondary text-dark-on-secondary' if mode == 'decrypt' else 'text-dark-on-surface-variant' }}">Decrypt</button>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Protocol Suite</span>
+            <select id="modern-algo" name="algo" class="min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-sm">
+              <option value="aes" {{ 'selected' if algo == 'aes' else '' }}>AES-256 Authenticated Encryption (IV + Keystream + Tag)</option>
+              <option value="rsa" {{ 'selected' if algo == 'rsa' else '' }}>RSA-OAEP (Public Key Envelope Demo)</option>
+              <option value="hmac" {{ 'selected' if algo == 'hmac' else '' }}>HMAC-SHA256 Message Authentication</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface">Message / Payload</span>
+            <textarea id="modern-text" name="text" rows="4" class="w-full p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md">{{ text }}</textarea>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface">Secret Passphrase / Key</span>
+            <input id="modern-key" name="key" type="text" value="{{ key }}" class="w-full min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-primary font-mono text-mono-md">
+          </label>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="submit" id="mod-submit-encrypt" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock</span>
+              <span>Run Encryption</span>
+            </button>
+            <button type="submit" id="mod-submit-decrypt" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded bg-dark-secondary text-dark-on-secondary font-label text-label-lg">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock_open</span>
+              <span>Verify &amp; Decrypt</span>
+            </button>
+          </div>
+        </form>
+
+        <section class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-dark-on-surface">2. Protected Output</h2>
+              <button type="button" data-copy-target="modern-output" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant min-h-[120px] break-all">
+              <p id="modern-output" class="font-mono text-mono-md text-dark-secondary">{{ result.output }}</p>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <div class="p-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant">
+                <span class="block font-label text-label-sm text-dark-outline">Input Size</span>
+                <span id="mod-stat-chars" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">{{ result.char_count }} chars</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant">
+                <span class="block font-label text-label-sm text-dark-outline">Key Strength</span>
+                <span id="mod-stat-key" class="font-mono text-mono-sm text-dark-primary">{{ result.key_used }}</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant">
+                <span class="block font-label text-label-sm text-dark-outline">Mode</span>
+                <span id="mod-stat-mode" class="font-mono text-mono-sm text-dark-secondary">{{ 'Decrypt' if mode == 'decrypt' else 'Encrypt' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-dark-on-surface">Cryptographic Trace</h2>
+            <p id="mod-summary" class="font-body text-body-sm text-dark-on-surface-variant">{{ result.summary }}</p>
+            <div id="mod-trace" class="p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface flex flex-col gap-1 break-all">
+              {% for line in result.trace %}
+              <div>{{ line }}</div>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/modern.js') }}"></script>
+{% endblock %}

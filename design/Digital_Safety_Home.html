@@ -1,0 +1,523 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Safety for Everyone — CipherLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="afc43937ef080075===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#101D32',
+        'charcoal': '#172337',
+        'soft-background': '#F5F7FA',
+        'primary-blue': '#2563EB',
+        'security-teal': '#0D9488',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'danger': '#DC2626',
+        'secondary-text': '#64748B',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#0F766E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#115E59',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#101D32',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#101D32',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0B192C',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#2DD4BF',
+        'dark-on-secondary': '#042F2E',
+        'dark-secondary-container': '#115E59',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#78350F',
+        'dark-on-tertiary-container': '#FEF3C7',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#101D32',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#101D32',
+        'dark-surface-dim': '#0B1526',
+        'dark-surface-bright': '#25354F',
+        'dark-surface-container-lowest': '#0B1526',
+        'dark-surface-container-low': '#172337',
+        'dark-surface-container': '#1E2D45',
+        'dark-surface-container-high': '#263854',
+        'dark-surface-container-highest': '#314566',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#263854',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#2E405C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation (Consistent Public Shell) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <path d="M18 3L5 8.5V17.5C5 25.4 10.55 32.65 18 34.5C25.45 32.65 31 25.4 31 17.5V8.5L18 3Z" class="fill-deep-navy"></path>
+            <path d="M18 6.2L8 10.4V17.5C8 23.7 12.25 29.35 18 31C23.75 29.35 28 23.7 28 17.5V10.4L18 6.2Z" class="fill-security-teal"></path>
+            <rect x="13.5" y="16" width="9" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <path d="M15.2 16V13.8C15.2 12.25 16.45 11 18 11C19.55 11 20.8 12.25 20.8 13.8V16" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-light-on-surface leading-none">CipherLab</span>
+            <span class="font-body text-label-sm text-light-secondary">Digital Safety</span>
+          </div>
+        </a>
+
+        <nav aria-label="Digital Safety Navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../landing-page/LandingPage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface">Home</a>
+          <a href="#safety-home" class="font-label text-label-lg text-light-secondary">Safety Lessons</a>
+          <a href="#farmer-corner" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface">Farmer Corner</a>
+          <a href="#safety-quiz" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface">Safety Quiz</a>
+          <a href="../crypto-lab-dashboard/CryptographyLabDashboard.html" class="font-label text-label-lg text-light-primary hover:underline">Cryptography Lab</a>
+        </nav>
+
+        <!-- Language + Text Size Accessibility Controls -->
+        <div class="flex items-center gap-gutter-sm">
+          <div role="group" aria-label="Language selector" class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+            <button type="button" id="ds-lang-en" class="px-gutter-md py-1.5 rounded-full font-label text-label-sm bg-light-surface-container-lowest text-light-on-surface shadow-sm">English</button>
+            <button type="button" id="ds-lang-ne" class="px-gutter-md py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">नेपाली</button>
+          </div>
+          <button id="text-size-btn" type="button" aria-label="Increase text size" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">text_fields</span>
+            <span id="text-size-label">Text: Normal</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="safety-main" class="flex-1">
+      <!-- Accessible Intro & Voice Guidance Bar -->
+      <section id="safety-home" class="bg-light-surface-container-lowest border-b border-light-outline-variant py-gutter-xl">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="inline-flex items-center gap-gutter-xs w-fit px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">school</span>
+              <span id="ds-badge">Simple, Step-by-Step Online Safety</span>
+            </span>
+            <h1 id="ds-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Learn to Stay Safe Online
+            </h1>
+            <p id="ds-subheading" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Simple lessons to help you protect your money, identity, and personal information.
+            </p>
+          </div>
+
+          <!-- Audio & Voice Guidance Control -->
+          <div class="shrink-0 p-gutter-lg rounded-lg bg-light-surface-container border border-light-outline-variant flex flex-col sm:flex-row items-start sm:items-center gap-gutter-md">
+            <button id="audio-listen-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-light-secondary text-light-on-secondary hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change">
+              <span id="audio-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">volume_up</span>
+              <span id="audio-label" class="font-label text-label-lg" data-design-text-token="label-lg">Listen to Explanation</span>
+            </button>
+            <span id="audio-status" class="font-body text-body-sm text-light-on-surface-variant">Voice guidance available in English &amp; Nepali</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Farmer Safety Corner Spotlight -->
+      <section id="farmer-corner" class="py-gutter-xl">
+        <div class="max-w-7xl mx-auto px-gutter-lg">
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center shadow-sm">
+            <div class="lg:col-span-5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqHqRR4_9iy4cDZnYn-EsPPcIomXVQerEDffDx8un2Tq4ZXU3Uyau5ME2aN1TRqC_k5Z9m1ox6XJpegXcbQxYMKckuED7UZR_V7U8NNjqvT3ORNmeh6UqBPkz1-CNmnMvXjn_OzUdoQEzC1RmzFw01gqf9mT0KLx2DRuTJZMtglnfdRYxPjq8o9x4ytqoNaGT-sjPH9rMgMS5snGCbt0KrKtE2Ryhy1bTTHgdE4uHo8MlpfiC8g7mKx_PafGJj8g" alt="Nepali farmer safely checking a mobile payment in a terraced field" class="w-full h-auto aspect-[4/3] object-cover rounded-md" data-stitch-original-src="c635e64413513d8f===../../images/safety_farmer_corner.jpg">
+            </div>
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md items-start">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">agriculture</span>
+                <span>Special Section · Rural &amp; Cooperative Guide</span>
+              </span>
+              <h2 class="font-headline text-headline-md text-light-on-surface">
+                Digital Safety for Farmers
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Practical, picture-based lessons for safe mobile payments, protecting digital wallets, spotting fake buyers, and keeping agricultural documents safe.
+              </p>
+              <a href="#farmer-lessons" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-light-secondary text-light-on-secondary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+                <span>Open Farmer Safety Corner</span>
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 Illustrated Safety Lesson Cards -->
+      <section aria-label="Digital Safety Lessons" class="pb-section">
+        <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+
+          <!-- Lesson 1: Protect Your Mobile Banking -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1s1_cBOVwwwdXBBtf86xOu9gxmGogqO166LAQezkcNLhvHqR8yHXN0HTxeDvD0q8DZLNthBzHNaK5GTYuDkOH4AHLRX5-XSzH9YRYhAqOeWMQ_YIoVFynG9h8vufccYjCgdjltGRCY_ZdyyEY950Uqkup6ox_CsN9eMAtV7LU9fnfSfoiBEasQ0vgqI2VAz7O0JzmlsHlMVCMAmLa2Rk1IuuevmVE7kYMb80shdLGH1X1wwSi9K8v5OgZTlL4vDw" alt="Person safely using mobile banking with a security shield" class="w-full h-40 object-cover rounded-md" data-stitch-original-src="94a0bae382c7c00d===../../images/safety_mobile_banking.jpg">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+                  <span>4 min</span>
+                </span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">volume_up</span>
+                  <span>Audio</span>
+                </span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Protect Your Mobile Banking</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Keep your bank app PIN secret and always check who you are sending money to before tapping pay.
+              </p>
+            </div>
+            <footer>
+              <a href="#lesson-banking" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] w-full px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Learn More</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Lesson 2: Never Share Your OTP -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLeVvRTCVEQBqW1ikNKMbCvsv4XZ5Y6piaz4kg2Qw6JSjSShcaN-bsajTdlcCCfvvyfuR5FfwGxvcnExgHkyMo1bennpqnHADH0yMLmuLcd-vibefRNhJYvkmsd8UKiA1PccLi0p8AuVw9mU8sixTnugFBC8aLv6rrQxAf9jXhCVnIMtz2e8lHn5Mo0ZwmIpOMEWzlQN1CBarmc2kSb2h_wGV-M3euIPocGaKNbpXRSwVKYTEzUGyOeLD1" alt="Smartphone protected by a shield keeping a one-time code private" class="w-full h-40 object-cover rounded-md" data-stitch-original-src="d3463d3138e6f6f6===../../images/safety_otp_shield.jpg">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+                  <span>3 min</span>
+                </span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">volume_up</span>
+                  <span>Audio</span>
+                </span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Never Share Your OTP</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                An OTP is a secret key sent to your phone. Real bank staff will never ask you to read it aloud.
+              </p>
+            </div>
+            <footer>
+              <a href="#lesson-otp" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] w-full px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Learn More</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Lesson 3: Create Strong Passwords -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full h-40 rounded-md bg-light-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-display-lg text-light-on-primary-container" aria-hidden="true">password</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+                  <span>4 min</span>
+                </span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">volume_up</span>
+                  <span>Audio</span>
+                </span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Create Strong Passwords</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Avoid birthdays or &#34;123456&#34;. Combine three easy-to-remember words with numbers to keep accounts locked.
+              </p>
+            </div>
+            <footer>
+              <a href="#lesson-passwords" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] w-full px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Learn More</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Lesson 4: Recognize Online Scams -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full h-40 rounded-md bg-light-tertiary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-display-lg text-light-on-tertiary-container" aria-hidden="true">report_problem</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+                  <span>5 min</span>
+                </span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">volume_up</span>
+                  <span>Audio</span>
+                </span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Recognize Online Scams</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Spot fake prize messages, urgent threats, and suspicious links before tapping on them.
+              </p>
+            </div>
+            <footer>
+              <a href="#lesson-scams" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] w-full px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Learn More</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Lesson 5: Protect Your Personal Information -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full h-40 rounded-md bg-light-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-display-lg text-light-on-secondary-container" aria-hidden="true">badge</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+                  <span>4 min</span>
+                </span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">volume_up</span>
+                  <span>Audio</span>
+                </span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Protect Your Personal Information</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Keep photos of your citizenship card, phone number, and home address private on social media.
+              </p>
+            </div>
+            <footer>
+              <a href="#lesson-privacy" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] w-full px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Learn More</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Lesson 6: Send Private Messages -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full h-40 rounded-md bg-light-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-display-lg text-light-on-primary-container" aria-hidden="true">lock</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+                  <span>3 min</span>
+                </span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">volume_up</span>
+                  <span>Audio</span>
+                </span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Send Private Messages</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                See how a locked message keeps your family and business chats readable only by the person you trust.
+              </p>
+            </div>
+            <footer>
+              <a href="#lesson-messaging" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] w-full px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Learn More</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Lesson 7: Verify Digital Documents -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full h-40 rounded-md bg-light-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-display-lg text-light-on-secondary-container" aria-hidden="true">fact_check</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+                  <span>4 min</span>
+                </span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">volume_up</span>
+                  <span>Audio</span>
+                </span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Verify Digital Documents</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Check receipts, cooperative records, and official notices so you know they have not been altered.
+              </p>
+            </div>
+            <footer>
+              <a href="#lesson-documents" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] w-full px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Learn More</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Lesson 8: Stay Safe While Shopping Online -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-full h-40 rounded-md bg-light-surface-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-display-lg text-light-primary" aria-hidden="true">shopping_bag</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+                  <span>5 min</span>
+                </span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">volume_up</span>
+                  <span>Audio</span>
+                </span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Stay Safe While Shopping Online</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Verify trusted sellers, look for the padlock icon, and pay safely when ordering goods online.
+              </p>
+            </div>
+            <footer>
+              <a href="#lesson-shopping" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] w-full px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Learn More</span>
+              </a>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var textSizeBtn = document.getElementById('text-size-btn');
+      var textSizeLabel = document.getElementById('text-size-label');
+      var main = document.getElementById('safety-main');
+      var sizes = ['Normal', 'Large', 'Extra Large'];
+      var idx = 0;
+      textSizeBtn.addEventListener('click', function () {
+        idx = (idx + 1) % sizes.length;
+        textSizeLabel.textContent = 'Text: ' + sizes[idx];
+        main.style.fontSize = idx === 0 ? '' : idx === 1 ? '1.1rem' : '1.2rem';
+      });
+
+      var audioBtn = document.getElementById('audio-listen-btn');
+      var audioLabel = document.getElementById('audio-label');
+      var audioIcon = document.getElementById('audio-icon');
+      var audioStatus = document.getElementById('audio-status');
+      var playing = false;
+      audioBtn.addEventListener('click', function () {
+        playing = !playing;
+        audioLabel.textContent = playing ? 'Pause Audio' : 'Listen to Explanation';
+        audioIcon.textContent = playing ? 'pause_circle' : 'volume_up';
+        audioStatus.textContent = playing ? 'Playing voice summary...' : 'Voice guidance available in English & Nepali';
+      });
+
+      var langEn = document.getElementById('ds-lang-en');
+      var langNe = document.getElementById('ds-lang-ne');
+      function setLang(lang) {
+        if (lang === 'ne') {
+          document.getElementById('ds-badge').textContent = 'सरल, चरण-दर-चरण अनलाइन सुरक्षा';
+          document.getElementById('ds-heading').textContent = 'अनलाइन सुरक्षित रहन सिक्नुहोस्';
+          document.getElementById('ds-subheading').textContent = 'तपाईंको पैसा, पहिचान, र व्यक्तिगत जानकारी सुरक्षित राख्न मद्दत गर्ने सरल पाठहरू।';
+          langNe.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'shadow-sm');
+          langEn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'shadow-sm');
+        } else {
+          document.getElementById('ds-badge').textContent = 'Simple, Step-by-Step Online Safety';
+          document.getElementById('ds-heading').textContent = 'Learn to Stay Safe Online';
+          document.getElementById('ds-subheading').textContent = 'Simple lessons to help you protect your money, identity, and personal information.';
+          langEn.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'shadow-sm');
+          langNe.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'shadow-sm');
+        }
+      }
+      langEn.addEventListener('click', function () { setLang('en'); });
+      langNe.addEventListener('click', function () { setLang('ne'); });
+    })();
+  </script>
+
+
+</body></html>

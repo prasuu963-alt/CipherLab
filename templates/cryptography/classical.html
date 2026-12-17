@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block html_class %}dark{% endblock %}
+{% block title %}Classical Encryption Workspace — CipherLab{% endblock %}
+{% block body_class %}bg-dark-surface text-dark-on-surface font-body antialiased{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col lg:flex-row">
+  {% include "partials/lab_sidebar.html" %}
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-mono text-mono-sm px-gutter-sm py-1 rounded bg-dark-primary-container text-dark-on-primary-container">INTERACTIVE CIPHER</span>
+        <h1 class="font-headline text-headline-sm text-dark-on-surface">Encryption &amp; Decryption Workspace</h1>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="{{ url_for('dashboard') }}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+          <span>Back to Lab</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <form id="classical-form" method="POST" action="{{ url_for('classical') }}" class="lg:col-span-6 p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-md">
+          <input type="hidden" id="mode-input" name="mode" value="{{ mode }}">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-dark-on-surface">1. Input &amp; Configuration</h2>
+            <div role="group" aria-label="Operation mode" class="inline-flex p-gutter-xs rounded bg-dark-surface-container border border-dark-outline-variant">
+              <button type="button" id="mode-encrypt" class="px-gutter-md py-1.5 rounded font-label text-label-sm {{ 'bg-dark-primary text-dark-on-primary' if mode == 'encrypt' else 'text-dark-on-surface-variant hover:text-dark-on-surface' }}">Encrypt</button>
+              <button type="button" id="mode-decrypt" class="px-gutter-md py-1.5 rounded font-label text-label-sm {{ 'bg-dark-secondary text-dark-on-secondary' if mode == 'decrypt' else 'text-dark-on-surface-variant hover:text-dark-on-surface' }}">Decrypt</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Algorithm</span>
+              <select id="algo-select" name="algo" class="min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-sm focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                <option value="caesar" {{ 'selected' if algo == 'caesar' else '' }}>Caesar Cipher (Shift)</option>
+                <option value="vigenere" {{ 'selected' if algo == 'vigenere' else '' }}>Vigenère Cipher (Polyalphabetic)</option>
+                <option value="affine" {{ 'selected' if algo == 'affine' else '' }}>Affine Cipher (ax + b mod 26)</option>
+                <option value="atbash" {{ 'selected' if algo == 'atbash' else '' }}>Atbash Cipher (Mirror A↔Z)</option>
+                <option value="rail_fence" {{ 'selected' if algo == 'rail_fence' else '' }}>Rail Fence Cipher (Transposition)</option>
+                <option value="playfair" {{ 'selected' if algo == 'playfair' else '' }}>Playfair Cipher (5×5 Digraph)</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Sample Input</span>
+              <select id="sample-select" class="min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-sm focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                <option value="Hello CipherLab! Security for everyone.">Greeting message</option>
+                <option value="Transfer NPR 15,000 to Cooperative Account">Payment instruction</option>
+                <option value="MEET AT POKHARA LAB AT 10AM">Classic dispatch</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span id="input-label" class="font-label text-label-sm text-dark-on-surface">{{ 'Ciphertext Input' if mode == 'decrypt' else 'Plaintext Input' }}</span>
+            <textarea id="plaintext-input" name="text" rows="4" class="w-full p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">{{ text }}</textarea>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface">Encryption Key</span>
+            <input id="key-input" name="key" type="text" value="{{ key }}" class="w-full min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-primary font-mono text-mono-md focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <span id="key-hint" class="font-body text-body-sm text-dark-outline">Shift integer (1–25) for Caesar, keyword for Vigenère/Playfair, "a,b" for Affine, or rails (2–10) for Rail Fence.</span>
+          </label>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <button id="run-encrypt-btn" type="submit" data-op="encrypt" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded bg-dark-primary text-dark-on-primary hover:opacity-95 font-label text-label-lg">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock</span>
+              <span>Encrypt</span>
+            </button>
+            <button id="run-decrypt-btn" type="submit" data-op="decrypt" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded bg-dark-secondary text-dark-on-secondary hover:opacity-95 font-label text-label-lg">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock_open</span>
+              <span>Decrypt</span>
+            </button>
+            <button id="clear-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg">
+              <span>Clear</span>
+            </button>
+          </div>
+        </form>
+
+        <section aria-label="Output and visualization" class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 id="output-heading" class="font-headline text-headline-sm text-dark-on-surface">{{ '2. Decrypted Text' if mode == 'decrypt' else '2. Ciphertext Output' }}</h2>
+              <button id="copy-output-btn" type="button" data-copy-target="ciphertext-output" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+
+            <div class="p-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant min-h-[120px] break-all">
+              <p id="ciphertext-output" class="font-mono text-mono-md text-dark-secondary">{{ result.output }}</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <div class="p-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant">
+                <span class="block font-label text-label-sm text-dark-outline">Plaintext</span>
+                <span id="stat-plain" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">{{ result.char_count }} chars</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant">
+                <span class="block font-label text-label-sm text-dark-outline">Key Used</span>
+                <span id="stat-key" class="font-mono text-mono-sm text-dark-primary tabular-nums">{{ result.key_used }}</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant">
+                <span class="block font-label text-label-sm text-dark-outline">Mode</span>
+                <span id="stat-mode" class="font-mono text-mono-sm text-dark-secondary">{{ 'Decrypt' if mode == 'decrypt' else 'Encrypt' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">route</span>
+              <h2 class="font-headline text-headline-sm text-dark-on-surface">Step-by-Step Transformation</h2>
+            </div>
+            <p id="step-summary" class="font-body text-body-sm text-dark-on-surface-variant">{{ result.summary }}</p>
+            <div id="step-trace" class="p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface flex flex-col gap-1">
+              {% for line in result.trace %}
+              <div>{{ line }}</div>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/classical.js') }}"></script>
+{% endblock %}

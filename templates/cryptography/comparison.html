@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block html_class %}dark{% endblock %}
+{% block title %}Algorithm Comparison — CipherLab{% endblock %}
+{% block body_class %}bg-dark-surface text-dark-on-surface font-body antialiased{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col lg:flex-row">
+  {% include "partials/lab_sidebar.html" %}
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="{{ url_for('dashboard') }}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+          <span>Lab Dashboard</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">compare</span>
+          <h1 class="font-headline text-headline-sm text-dark-on-surface">Algorithm Comparison Matrix</h1>
+        </div>
+      </div>
+
+      <div class="inline-flex p-gutter-xs rounded bg-dark-surface-container border border-dark-outline-variant gap-gutter-xs">
+        {% for cat in ['all', 'Classical', 'Symmetric', 'Asymmetric', 'Hashing'] %}
+        <a href="{{ url_for('comparison', category=cat) }}" class="px-gutter-sm py-1 rounded font-label text-label-sm {{ 'bg-dark-primary text-dark-on-primary' if category|lower == cat|lower else 'text-dark-on-surface-variant hover:text-dark-on-surface' }}">{{ 'All' if cat == 'all' else cat }}</a>
+        {% endfor %}
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">Classical vs. Modern Cryptography</h2>
+        <p class="font-body text-body-md text-dark-on-surface-variant">Compare security strength, key models, and real-world suitability across CipherLab algorithms.</p>
+      </div>
+
+      <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-dark-outline-variant bg-dark-surface-container">
+              <th class="p-gutter-md font-label text-label-sm text-dark-on-surface">Algorithm</th>
+              <th class="p-gutter-md font-label text-label-sm text-dark-on-surface">Category</th>
+              <th class="p-gutter-md font-label text-label-sm text-dark-on-surface">Key Model</th>
+              <th class="p-gutter-md font-label text-label-sm text-dark-on-surface">Security Status</th>
+              <th class="p-gutter-md font-label text-label-sm text-dark-on-surface">Primary Use</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-dark-outline-variant font-body text-body-sm">
+            {% for row in rows %}
+            <tr>
+              <td class="p-gutter-md font-mono text-mono-md {{ 'text-dark-secondary' if row.status_tone == 'secondary' else ('text-dark-tertiary' if row.status_tone == 'tertiary' else 'text-dark-on-surface') }}">{{ row.name }}</td>
+              <td class="p-gutter-md text-dark-on-surface-variant">{{ row.category }}</td>
+              <td class="p-gutter-md text-dark-on-surface-variant">{{ row.key_model }}</td>
+              <td class="p-gutter-md">
+                {% if row.status_tone == 'secondary' %}
+                <span class="px-gutter-sm py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">{{ row.status }}</span>
+                {% elif row.status_tone == 'tertiary' %}
+                <span class="px-gutter-sm py-0.5 rounded-full bg-dark-tertiary-container text-dark-on-tertiary-container font-label text-label-sm">{{ row.status }}</span>
+                {% else %}
+                <span class="px-gutter-sm py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm">{{ row.status }}</span>
+                {% endif %}
+              </td>
+              <td class="p-gutter-md text-dark-on-surface-variant">{{ row.use }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}About & Project Impact — CipherLab{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col">
+  <header class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-md">
+      <a href="{{ url_for('index') }}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        <span>Back to CipherLab Home</span>
+      </a>
+      <a href="{{ url_for('exhibition') }}" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">
+        <span>Exhibition Mode</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 py-section">
+    <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-section">
+      <section class="max-w-3xl flex flex-col gap-gutter-md">
+        <span class="inline-flex items-center gap-gutter-xs w-fit px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+          University Technology Exhibition Project
+        </span>
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+          Security Knowledge Should Be for Everyone.
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          CipherLab bridges the gap between academic cryptography and everyday digital literacy—empowering both computer science students and rural communities across Nepal.
+        </p>
+      </section>
+
+      <section aria-label="Who CipherLab serves" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm shadow-sm">
+          <span class="material-symbols-outlined text-headline-lg text-light-primary dark:text-dark-primary" aria-hidden="true">school</span>
+          <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Students</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Learn and experiment with encryption and cryptographic algorithms.</p>
+        </article>
+
+        <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm shadow-sm">
+          <span class="material-symbols-outlined text-headline-lg text-light-secondary dark:text-dark-secondary" aria-hidden="true">agriculture</span>
+          <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Farmers</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Understand digital payment safety, secure communication, and fraud awareness.</p>
+        </article>
+
+        <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm shadow-sm">
+          <span class="material-symbols-outlined text-headline-lg text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">diversity_3</span>
+          <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Everyday Citizens</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Learn how to protect personal information and use online services more safely.</p>
+        </article>
+      </section>
+
+      <section class="p-gutter-xl rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-lg shadow-sm">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">How Cryptography Protects Everyday Life</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+          <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">lock</span>
+            <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Private Communication</span>
+          </div>
+          <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary" aria-hidden="true">payments</span>
+            <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Digital Payment Security</span>
+          </div>
+          <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">badge</span>
+            <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Identity Protection</span>
+          </div>
+          <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary" aria-hidden="true">verified</span>
+            <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Digital Document Integrity</span>
+          </div>
+          <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">public</span>
+            <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Secure Digital Services</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Reversible with Key</span>
+          <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Encryption</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Locks readable data with a secret key so only authorized people can unlock it.</p>
+        </div>
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">One-Way Fingerprint</span>
+          <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Hashing</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Creates a fixed-length digest to verify integrity—cannot be reversed back to original text.</p>
+        </div>
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary">Public Format Change</span>
+          <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Encoding</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Converts text into Base64 or Hex for transport. Provides zero secrecy.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+{% endblock %}

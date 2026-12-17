@@ -1,0 +1,6 @@
+{
+  "name": "CipherLab",
+  "description": "Interactive Cryptography Laboratory & Bilingual Digital Safety Platform built with Flask, Jinja2, Tailwind CSS, and Vanilla JavaScript.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

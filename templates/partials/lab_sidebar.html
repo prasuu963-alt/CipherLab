@@ -1,0 +1,74 @@
+<aside id="lab-sidebar" class="w-full lg:w-[260px] shrink-0 bg-dark-surface-container-low border-b lg:border-b-0 lg:border-r border-dark-outline-variant flex flex-col">
+  <div class="p-gutter-lg border-b border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+    <a href="{{ url_for('index') }}" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+        <path d="M18 3L5 8.5V17.5C5 25.4 10.55 32.65 18 34.5C25.45 32.65 31 25.4 31 17.5V8.5L18 3Z" class="fill-dark-primary-container"></path>
+        <path d="M18 6.2L8 10.4V17.5C8 23.7 12.25 29.35 18 31C23.75 29.35 28 23.7 28 17.5V10.4L18 6.2Z" class="fill-primary-blue"></path>
+        <rect x="13.5" y="16" width="9" height="7" rx="1.5" fill="#FFFFFF"></rect>
+        <path d="M15.2 16V13.8C15.2 12.25 16.45 11 18 11C19.55 11 20.8 12.25 20.8 13.8V16" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+      <div class="flex flex-col">
+        <span class="font-headline text-headline-sm text-dark-on-surface leading-none">CipherLab</span>
+        <span class="font-mono text-mono-sm text-dark-primary">CRYPTO LAB</span>
+      </div>
+    </a>
+    <button id="sidebar-toggle" type="button" aria-label="Toggle lab navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant">
+      <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+    </button>
+  </div>
+
+  <nav id="sidebar-nav" aria-label="Cryptography Lab Navigation" class="hidden lg:flex flex-col gap-gutter-lg p-gutter-md overflow-y-auto flex-1">
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="px-gutter-sm font-label text-label-sm text-dark-outline tracking-wider">OVERVIEW</span>
+      <a href="{{ url_for('dashboard') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded {{ 'bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg' if active_lab == 'dashboard' else 'text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm' }} transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span>
+        <span>Dashboard</span>
+      </a>
+    </div>
+
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="px-gutter-sm font-label text-label-sm text-dark-outline tracking-wider">CLASSICAL CRYPTOGRAPHY</span>
+      {% set classical_items = [
+        {'id': 'caesar', 'label': 'Caesar Cipher'},
+        {'id': 'vigenere', 'label': 'Vigenère Cipher'},
+        {'id': 'affine', 'label': 'Affine Cipher'},
+        {'id': 'atbash', 'label': 'Atbash Cipher'},
+        {'id': 'rail_fence', 'label': 'Rail Fence Cipher'},
+        {'id': 'playfair', 'label': 'Playfair Cipher'}
+      ] %}
+      {% for item in classical_items %}
+      <a href="{{ url_for('classical', algo=item.id) }}" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded {{ 'bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg' if active_lab == item.id else 'text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm' }} transition-colors duration-state-change">{{ item.label }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="px-gutter-sm font-label text-label-sm text-dark-outline tracking-wider">MODERN CRYPTOGRAPHY</span>
+      <a href="{{ url_for('modern', algo='aes') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded {{ 'bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg' if active_lab == 'aes' else 'text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm' }} transition-colors duration-state-change">AES Encryption</a>
+      <a href="{{ url_for('modern', algo='rsa') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded {{ 'bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg' if active_lab == 'rsa' else 'text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm' }} transition-colors duration-state-change">RSA Encryption</a>
+      <a href="{{ url_for('key_generator') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded {{ 'bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg' if active_lab == 'rsa_keys' else 'text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm' }} transition-colors duration-state-change">RSA Key Generator</a>
+      <a href="{{ url_for('key_exchange') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded {{ 'bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg' if active_lab == 'key_exchange' else 'text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm' }} transition-colors duration-state-change">Diffie-Hellman</a>
+      <a href="{{ url_for('signatures') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded {{ 'bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg' if active_lab == 'signatures' else 'text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm' }} transition-colors duration-state-change">Digital Signatures</a>
+      <a href="{{ url_for('modern', algo='hmac') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded {{ 'bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg' if active_lab == 'hmac' else 'text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm' }} transition-colors duration-state-change">HMAC</a>
+    </div>
+
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="px-gutter-sm font-label text-label-sm text-dark-outline tracking-wider">HASHING</span>
+      <a href="{{ url_for('hashing') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded {{ 'bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg' if active_lab == 'hashing' else 'text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm' }} transition-colors duration-state-change">Hash Generator</a>
+      <a href="{{ url_for('hashing') }}#hash-compare" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Hash Comparison</a>
+      <a href="{{ url_for('hashing') }}#avalanche-demo" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Avalanche Effect</a>
+    </div>
+
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="px-gutter-sm font-label text-label-sm text-dark-outline tracking-wider">TOOLS</span>
+      <a href="{{ url_for('encoding') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded {{ 'bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg' if active_lab == 'encoding' else 'text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm' }} transition-colors duration-state-change">Encoding &amp; Decoding</a>
+      <a href="{{ url_for('cryptanalysis') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded {{ 'bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg' if active_lab == 'cryptanalysis' else 'text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm' }} transition-colors duration-state-change">Cryptanalysis</a>
+      <a href="{{ url_for('comparison') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded {{ 'bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg' if active_lab == 'comparison' else 'text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm' }} transition-colors duration-state-change">Algorithm Comparison</a>
+    </div>
+
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="px-gutter-sm font-label text-label-sm text-dark-outline tracking-wider">LEARNING</span>
+      <a href="{{ url_for('about') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Learn Cryptography</a>
+      <a href="{{ url_for('safety_quiz') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-body text-body-sm transition-colors duration-state-change">Safety Quiz</a>
+    </div>
+  </nav>
+</aside>

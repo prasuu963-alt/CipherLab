@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block html_class %}dark{% endblock %}
+{% block title %}Diffie-Hellman Key Exchange — CipherLab{% endblock %}
+{% block body_class %}bg-dark-surface text-dark-on-surface font-body antialiased{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col lg:flex-row">
+  {% include "partials/lab_sidebar.html" %}
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-mono text-mono-sm px-gutter-sm py-1 rounded bg-dark-secondary-container text-dark-on-secondary-container">KEY EXCHANGE</span>
+        <h1 class="font-headline text-headline-sm text-dark-on-surface">Diffie-Hellman Shared Secret Simulator</h1>
+      </div>
+      <a href="{{ url_for('dashboard') }}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+        <span>Lab Dashboard</span>
+      </a>
+    </header>
+
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <form method="POST" action="{{ url_for('key_exchange') }}" class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-dark-on-surface">Public Parameters &amp; Private Exponents</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Alice and Bob agree on a public prime (p) and generator (g), keep their secret exponents private, and derive the exact same shared key over an insecure channel.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Public Prime (p)</span>
+            <input name="p" type="number" min="5" value="{{ dh.p }}" class="min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Generator (g)</span>
+            <input name="g" type="number" min="2" value="{{ dh.g }}" class="min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-primary">Alice Secret (a)</span>
+            <input name="a" type="number" min="1" value="{{ dh.alice_priv }}" class="min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-primary font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-secondary">Bob Secret (b)</span>
+            <input name="b" type="number" min="1" value="{{ dh.bob_priv }}" class="min-h-[44px] px-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant text-dark-secondary font-mono text-mono-md">
+          </label>
+        </div>
+        <div>
+          <button type="submit" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded bg-dark-secondary text-dark-on-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">sync_lock</span>
+            <span>Compute Exchange</span>
+          </button>
+        </div>
+      </form>
+
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <div class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-primary">Alice Public Value (A)</span>
+          <span class="font-mono text-headline-md text-dark-on-surface tabular-nums">{{ dh.alice_pub }}</span>
+          <span class="font-mono text-mono-sm text-dark-outline">A = {{ dh.g }}^{{ dh.alice_priv }} mod {{ dh.p }}</span>
+        </div>
+
+        <div class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-secondary flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-secondary">Shared Secret Key (S)</span>
+          <span class="font-mono text-headline-md text-dark-secondary tabular-nums">{{ dh.shared_secret }}</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">B^a mod p = A^b mod p</span>
+        </div>
+
+        <div class="p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-secondary">Bob Public Value (B)</span>
+          <span class="font-mono text-headline-md text-dark-on-surface tabular-nums">{{ dh.bob_pub }}</span>
+          <span class="font-mono text-mono-sm text-dark-outline">B = {{ dh.g }}^{{ dh.bob_priv }} mod {{ dh.p }}</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+<header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+    <a href="{{ url_for('index') }}" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+        <path d="M18 3L5 8.5V17.5C5 25.4 10.55 32.65 18 34.5C25.45 32.65 31 25.4 31 17.5V8.5L18 3Z" class="fill-deep-navy dark:fill-dark-primary-container"></path>
+        <path d="M18 6.2L8 10.4V17.5C8 23.7 12.25 29.35 18 31C23.75 29.35 28 23.7 28 17.5V10.4L18 6.2Z" class="fill-primary-blue"></path>
+        <rect x="13.5" y="16" width="9" height="7" rx="1.5" fill="#FFFFFF"></rect>
+        <path d="M15.2 16V13.8C15.2 12.25 16.45 11 18 11C19.55 11 20.8 12.25 20.8 13.8V16" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+        <circle cx="18" cy="19.5" r="1.2" class="fill-security-teal"></circle>
+      </svg>
+      <div class="flex flex-col">
+        <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface leading-none whitespace-nowrap">CipherLab</span>
+        <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">{{ t.brand_sub }}</span>
+      </div>
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+      <a href="{{ url_for('index') }}" class="font-label text-label-lg whitespace-nowrap shrink-0 {{ 'text-light-primary dark:text-dark-primary' if active_nav == 'home' else 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface' }} transition-colors duration-state-change">{{ t.nav_home }}</a>
+      <a href="{{ url_for('dashboard') }}" class="font-label text-label-lg whitespace-nowrap shrink-0 {{ 'text-light-primary dark:text-dark-primary' if active_nav == 'lab' else 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface' }} transition-colors duration-state-change">{{ t.nav_lab }}</a>
+      <a href="{{ url_for('safety_home') }}" class="font-label text-label-lg whitespace-nowrap shrink-0 {{ 'text-light-primary dark:text-dark-primary' if active_nav == 'safety' else 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface' }} transition-colors duration-state-change">{{ t.nav_safety }}</a>
+      <a href="{{ url_for('safety_lessons', slug='otp') }}" class="font-label text-label-lg whitespace-nowrap shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">{{ t.nav_learn }}</a>
+      <a href="{{ url_for('about') }}" class="font-label text-label-lg whitespace-nowrap shrink-0 {{ 'text-light-primary dark:text-dark-primary' if active_nav == 'about' else 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface' }} transition-colors duration-state-change">{{ t.nav_about }}</a>
+    </nav>
+
+    <div class="flex items-center gap-gutter-sm shrink-0">
+      <div role="group" aria-label="Language selector" class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <a href="{{ url_for('set_language', lang='en') }}" id="lang-en" class="px-gutter-sm py-1 rounded-full font-label text-label-sm whitespace-nowrap transition-colors duration-state-change {{ 'bg-light-surface-container-lowest dark:bg-dark-surface-bright text-light-on-surface dark:text-dark-on-surface shadow-sm' if lang == 'en' else 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface' }}">EN</a>
+        <a href="{{ url_for('set_language', lang='ne') }}" id="lang-ne" class="px-gutter-sm py-1 rounded-full font-label text-label-sm whitespace-nowrap transition-colors duration-state-change {{ 'bg-light-surface-container-lowest dark:bg-dark-surface-bright text-light-on-surface dark:text-dark-on-surface shadow-sm' if lang == 'ne' else 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface' }}">नेपाली</a>
+      </div>
+
+      <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-11 h-11 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+        <span id="theme-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">dark_mode</span>
+      </button>
+    </div>
+  </div>
+</header>
